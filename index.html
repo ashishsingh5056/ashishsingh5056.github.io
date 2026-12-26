@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashish Singh portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Ashish Singh, a full-stack MERN and Zoho developer. Opens on a live 3D ocean where a jet ski rides giant turquoise waves; press Ride to steer it with arrow keys or by dragging. Below, the same jet ski rides through animated sections: seven projects, a career timeline, underwater skills and contact links. Also: developer resume site, CV website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2f4a">
+<meta name="description" content="Ashish Singh, full-stack and Zoho developer in Gurugram, India. React, Node.js, MongoDB, Zoho CRM and Deluge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b2f4a'/%3E%3Cpath d='M4 24c7 0 8-15 17-15 5 0 7 4 6 7-2-3-7-3-7 1 0 4 4 7 8 7z' fill='%23f2c230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&family=Playfair+Display:wght@500..700&family=Mona+Sans:wdth,wght@125,800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b2f4a;--sun:#f2c230;--sea:#0e8f95;--foam:#f7fbfb;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--foam);color:var(--ink);font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}a{color:inherit}
+h2{font:800 clamp(34px,5vw,58px)/1 "Mona Sans",Figtree,sans-serif;font-stretch:125%;letter-spacing:-.034em;text-wrap:balance}
+.band{padding:clamp(56px,8vw,112px) max(20px,calc((100vw - 1240px)/2),4vw)}
+:focus-visible{outline:2px solid var(--sun);outline-offset:6px;border-radius:8px}
+button{font:inherit;cursor:pointer;border:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+
+<style>
+#hero{--u:min(100vw/1440,100svh/900);position:relative;height:100vh;height:100svh;min-height:420px;overflow:hidden;color:#fff;background:linear-gradient(#1f62a5,#8fc4dc 46%,#0f7f8c 47%,#07364f)}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;touch-action:pan-y;outline:0}
+#hero.on canvas{opacity:1}
+#ui::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(4 34 58/.42),transparent 17%,transparent 55%,rgb(4 34 58/.52))}
+#ui{position:absolute;inset:0;pointer-events:none;transition:opacity .55s,transform .7s var(--ease),visibility 0s}
+#ui a,#ui button{pointer-events:auto}
+.play #ui{opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .55s,transform .7s var(--ease),visibility 0s .6s}
+#ui header{position:absolute;top:calc(26*var(--u));left:calc(45*var(--u));right:calc(45*var(--u));display:flex;justify-content:space-between;align-items:center}
+.role{font-weight:700;font-size:max(20px,34*var(--u));letter-spacing:-.035em;line-height:1;text-shadow:0 1px 16px rgb(4 40 66/.55)}
+nav{display:flex;gap:max(20px,54*var(--u))}
+nav a{position:relative;padding:11px 0;text-decoration:none;font-size:max(16px,24*var(--u));line-height:1.2;text-shadow:0 1px 10px rgb(8 40 70/.45)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0;transition:transform .45s var(--ease)}
+nav a:hover::after{transform:none}
+h1{position:absolute;right:calc(36*var(--u));bottom:calc(158*var(--u));font:600 calc(132*var(--u))/.95 "Playfair Display",Didot,"Bodoni MT",Georgia,serif;letter-spacing:-.015em;white-space:nowrap;text-shadow:0 2px 34px rgb(4 34 58/.5),0 0 4px rgb(4 34 58/.12)}
+.cta{position:absolute;right:calc(42*var(--u));bottom:calc(63*var(--u));display:flex;gap:calc(16*var(--u))}
+.pill{display:inline-flex;align-items:center;gap:.5em;height:max(50px,71*var(--u));padding:0 max(24px,42*var(--u));border-radius:99px;font-weight:600;font-size:max(18px,29*var(--u));letter-spacing:-.02em;text-decoration:none;white-space:nowrap;transition:transform .45s var(--ease),background .3s}
+.pill:hover{transform:scale(1.035)}.pill:active{transform:scale(.98)}
+.pill svg{height:.78em;transition:transform .45s var(--ease)}.pill:hover svg{transform:translateX(.14em)}
+.sun{background:var(--sun);color:var(--ink)}.sun:hover{background:#ffd64d}
+.glass{background:rgb(8 38 62/.55);color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45)}.glass:hover{background:rgb(8 38 62/.8)}
+.lead{position:absolute;left:calc(45*var(--u));bottom:calc(66*var(--u));max-width:19em;font-size:max(16px,26.5*var(--u));line-height:1.25;letter-spacing:-.012em;text-shadow:0 1px 14px rgb(4 26 44/.75)}
+#back{position:absolute;left:max(16px,45*var(--u));top:max(14px,24*var(--u));height:auto;padding:.7em 1.1em .7em .9em;font-size:max(16px,20*var(--u));opacity:0;visibility:hidden}
+#hint{position:absolute;left:50%;bottom:max(24px,44*var(--u));translate:-50% 0;display:flex;gap:1.5em;padding:.75em 1.3em;border-radius:99px;font-size:max(15px,19*var(--u));background:rgb(8 38 62/.55);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .5s}
+kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:.45em;background:rgb(255 255 255/.18);font:600 .9em Figtree,sans-serif}
+.play #back{opacity:1;visibility:visible;transition:opacity .4s .25s}
+.play #hint:not(.done){opacity:1;visibility:visible;transition:opacity .4s .4s}
+.play canvas{touch-action:none!important}
+.touch{display:none}@media(pointer:coarse){.touch{display:inline}.keys{display:none}}
+#hero:not(.on) #ride{display:none}
+@media(max-aspect-ratio:9/10){#hero{--u:calc(100vw/768)}
+#ui header{top:max(12px,28*var(--u));left:max(20px,40*var(--u));right:max(20px,40*var(--u))}
+.role{font-size:max(18px,32*var(--u))}nav{gap:max(16px,38*var(--u))}
+h1{left:max(20px,40*var(--u));right:auto;bottom:calc(max(100px,174*var(--u)) + max(50px,71*var(--u)) + 26px);font-size:20vw;line-height:.92;white-space:normal;width:min-content}
+.cta{left:max(20px,40*var(--u));right:auto;bottom:max(106px,156*var(--u));gap:10px}
+.lead{left:max(20px,40*var(--u));right:20px;bottom:max(20px,34*var(--u));max-width:24em}}
+@media(max-height:480px) and (orientation:landscape){#hero{min-height:0}#ui header{top:8px;left:22px;right:22px}h1{right:22px;bottom:calc(210*var(--u));font-size:calc(140*var(--u))}.cta{right:22px;bottom:calc(46*var(--u))}.pill{height:44px;font-size:16px;padding:0 18px}.lead{left:22px;bottom:calc(50*var(--u));max-width:15em}}
+@media (prefers-reduced-motion:no-preference){.on header,.on h1,.on .cta,.on .lead{animation:up 1s var(--ease) both}.on h1{animation-delay:.12s}.on .cta{animation-delay:.24s}.on .lead{animation-delay:.32s}@keyframes up{from{opacity:0;transform:translateY(18px)}}}
+</style>
+<section id="hero" aria-label="Introduction">
+  <canvas id="sea" tabindex="-1" role="img" aria-label="A rider on a yellow and white jet ski running at giant turquoise waves"></canvas>
+  <div id="ui">
+    <header>
+      <p class="role">Full-stack and Zoho developer</p>
+      <nav aria-label="Sections"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    </header>
+    <h1>Ashish Singh</h1>
+    <div class="cta">
+      <a class="pill sun" href="#work">See my work</a>
+      <button class="pill glass" id="ride">Ride <svg viewBox="0 0 22 26" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v20l16-10z"/></svg></button>
+    </div>
+    <p class="lead">I build fast, dependable web apps with React, Node.js and MongoDB, and business systems on Zoho.</p>
+  </div>
+  <button class="pill glass" id="back"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>Back</button>
+  <p id="hint" aria-live="polite"><span class="keys"><kbd>←</kbd> <kbd>→</kbd> Steer</span><span class="keys"><kbd>↑</kbd> Throttle</span><span class="touch">← Drag to steer →</span></p>
+</section>
+
+<style>
+/* ocean motion, shared */
+canvas.edge,#last,#swash{display:block;width:100%;pointer-events:none}
+canvas.edge{height:clamp(170px,20vw,290px);margin-bottom:-1px}
+.edge+.band{padding-top:clamp(28px,4vw,56px)}
+#swash{position:relative;z-index:1;height:46px;margin:-24px 0 -22px}
+.pic{position:relative;overflow:hidden}.pic>canvas{position:absolute;inset:0;width:100%;height:100%}.pic>:not(canvas){position:relative}
+.live .arr{visibility:hidden}
+.lock{height:26px;width:22px;flex:none;overflow:visible}.lock path{transform-origin:16px 11px;animation:open 6s var(--ease) infinite}
+.tier:nth-of-type(2) path{animation-delay:.6s}.tier:nth-of-type(3) path{animation-delay:1.2s}
+@keyframes open{0%,12%{transform:none}20%,72%{transform:translateY(-2px) rotate(32deg)}82%,100%{transform:none}}
+.fig b{width:max-content;color:var(--ink)}
+@supports (background-clip:text) or (-webkit-background-clip:text){.fig b{color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='300'%3E%3Cpath d='M0 8q30-14 60 0t60 0v292H0z' fill='%230a7680'/%3E%3C/svg%3E") 0 var(--lv)/120px 300px repeat-x,var(--ink);-webkit-background-clip:text;background-clip:text;animation:drift 3.4s linear infinite}}
+@keyframes drift{to{background-position:120px var(--lv),0 0}}
+.pale .box{animation:bob 4.6s ease-in-out infinite alternate}.pale .box:nth-of-type(2){animation-delay:-1.3s}.pale .box:nth-of-type(3){animation-delay:-2.7s}.pale .box:nth-of-type(4){animation-delay:-3.9s}
+@keyframes bob{from{transform:translateY(-4px) rotate(-.7deg)}to{transform:translateY(4px) rotate(.7deg)}}
+.fig small{max-width:58%}main .pale{padding-top:104px}.band:has(+.edge){padding-bottom:clamp(16px,2.5vw,36px)}
+#skills{position:relative;overflow:hidden}#deep{position:absolute;inset:0;width:100%;height:100%}#skills>:not(canvas){position:relative}
+#contact{padding-bottom:0}#last{width:100vw;margin-inline:calc(50% - 50vw);height:clamp(260px,34vw,460px);margin-top:8px}
+.still *{animation-play-state:paused!important}
+</style>
+<main>
+<canvas id="swash" aria-hidden="true"></canvas>
+<style>
+#work{display:grid;gap:clamp(48px,7vw,96px)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
+article:nth-of-type(even) .pic{order:2}
+.pic{border-radius:28px;padding:clamp(22px,3vw,40px);min-height:360px;display:grid;align-content:center;gap:14px;font-size:16px;line-height:1.3;font-weight:600}
+h3{font:800 clamp(27px,3.1vw,40px)/1.05 "Mona Sans",Figtree,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.what{margin:.5em 0 1.2em;font-size:19px;line-height:1.4}
+.hook{margin:0 0 1.1em;font:600 clamp(21px,1.9vw,26px)/1.3 "Playfair Display",Georgia,serif;color:#08686d;max-width:28em;text-wrap:balance}
+article li{padding:.75em 0;border-top:1px solid rgb(11 47 74/.18);max-width:62ch}
+.stack{margin-top:1em;font-weight:600;color:#08686d}
+.go{display:inline-block;margin-top:1em;padding:9px 0;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
+.sea{background:var(--sea);background:linear-gradient(160deg,#0a7680,#064a5c);color:#fff}.deep{background:var(--ink);color:#fff}.yel{background:var(--sun)}.pale{background:#cfeaea}
+.box{padding:14px 18px;border-radius:14px;background:rgb(255 255 255/.14)}
+.box small,.fig small{display:block;font-size:15px;font-weight:500;opacity:.92}
+.sun.box{background:var(--sun);color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.arr{display:block;width:16px;height:22px;margin:-4px auto}
+.tier{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}
+.tier:nth-of-type(2){margin-inline-start:9%}.tier:nth-of-type(3){margin-inline-start:18%}
+.fig b{display:block;font:800 clamp(72px,10vw,136px)/.88 "Mona Sans",Figtree,sans-serif;font-stretch:125%;letter-spacing:-.05em}
+.fig small{font-size:18px;margin-top:8px}
+.pale .box{background:#fff}
+.mist{background:#d9efec;padding-bottom:150px}.mist .box{background:#fff;transition:background .5s}.mist .box.lit{background:var(--sun)}
+.mist .box:nth-of-type(2){margin-inline-start:6%}.mist .box:nth-of-type(3){margin-inline-start:12%}.mist .box:nth-of-type(4){margin-inline-start:18%}
+.reps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:46px 0 14px}.reps .box{text-align:center;padding-inline:8px;transition:background .5s,color .5s}.reps .lit{background:var(--sun);color:var(--ink)}
+#pic-retail{align-content:space-between;gap:18px;min-height:440px}
+#pic-retail .cr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 20px}
+#pic-retail .cr b{display:block;font:800 clamp(38px,4.4vw,58px)/1 "Mona Sans",Figtree,sans-serif;font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#pic-retail small{display:block;font-size:15px;font-weight:500}
+.goods{display:grid;gap:10px}
+.goods button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 18px;border-radius:14px;background:#fff;color:var(--ink);font-weight:600;font-size:17px;text-align:left;transition:background .3s,transform .45s var(--ease)}
+.goods button:hover{background:#d9efec}.goods button:active{transform:scale(.98)}
+.held{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:10px 10px 10px 18px;border-radius:14px;background:#06243b;transition:background .35s,color .35s}
+.held.stop{background:#ff8a5c;color:var(--ink)}
+.held button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;background:rgb(255 255 255/.16);color:inherit;font-weight:600;font-size:16px}.stop button{background:rgb(11 47 74/.16)}
+@media(max-width:820px){article{grid-template-columns:minmax(0,1fr)}article:nth-of-type(even) .pic{order:0}.pic{min-height:0}}
+</style>
+<section class="band" id="work">
+  <h2>Selected work</h2>
+  <article id="p-campus">
+    <div class="pic sea" role="img" aria-label="Support requests go into a queue, then to Zoho Desk and SalesIQ, with automatic retries and an email fallback">
+      <div class="box">Support request<small>from any school on the platform</small></div>
+      <svg class="arr" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 2v17M2 13l6 6 6-6"/></svg>
+      <div class="box sun">Request queue<small>Retries automatically and drops duplicates</small></div>
+      <svg class="arr" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 2v17M2 13l6 6 6-6"/></svg>
+      <div class="row"><div class="box">Zoho Desk and SalesIQ<small>tickets and live chat</small></div><div class="box">Email fallback<small>when a service is down</small></div></div>
+    </div>
+    <div>
+      <h3>CampusKriya</h3>
+      <p class="what">A school ERP that serves multiple schools from a single deployment.</p>
+      <p class="hook">When an outside service goes down, the support request still gets through.</p>
+      <ul>
+        <li><b>What schools get:</b> twelve modules under one login, a separate view for each role, online fee collection and live bus tracking.</li>
+        <li>Developed REST APIs and React modules for admissions, attendance, fees, examinations, hostel, transport, library and payroll.</li>
+        <li>Built the customer support module with live chat and automated tickets. Its queue keeps every request safe through third-party outages.</li>
+        <li>Redesigned the responsive landing page, fixing mobile layout defects. Swipeable carousels cut mobile page length by 30%.</li>
+      </ul>
+      <p class="stack">MongoDB, Express.js, React.js, Node.js, Tailwind CSS, Zoho Desk, Zoho SalesIQ</p>
+      <a class="go" href="https://campuskriya.com" target="_blank" rel="noopener">Visit campuskriya.com</a>
+    </div>
+  </article>
+  <article id="p-retail">
+    <div class="pic deep" id="pic-retail" role="group" aria-label="Credit limit demo with sample figures">
+      <div class="cr"><p><small>Credit left for this shop</small><b id="cr-left">₹30,000</b></p><small>Sample limit ₹50,000</small></div>
+      <div class="goods"><button data-v="8000">Add staples<span>₹8,000</span></button><button data-v="12000">Add pharmacy stock<span>₹12,000</span></button><button data-v="18000">Add electronics<span>₹18,000</span></button></div>
+      <div class="held" id="cr-box"><span role="status" id="cr-say">Order open. Try to go past the limit.</span><button id="cr-reset">Reset</button></div>
+    </div>
+    <div>
+      <h3>Retaillink</h3>
+      <p class="what">A distribution platform that connects Indian distributors with the shops they supply.</p>
+      <p class="hook">An order that breaks the credit limit stops before anyone has to chase it.</p>
+      <ul>
+        <li><b>Ordering:</b> shops browse a live catalogue with stock, prices and schemes, reorder in a few taps, and look up past orders and invoices.</li>
+        <li><b>ERP sync:</b> stock, sales and dues come in from Tally and other ERPs, with file upload as the fallback.</li>
+        <li><b>Credit control:</b> each distributor sets a limit per shop, and orders over it are blocked automatically.</li>
+        <li><b>Insights:</b> one dashboard tracks sales, stock health, shop activity and collections. AI alerts point out what to restock, where credit is at risk and who needs a follow-up.</li>
+      </ul>
+      <p class="stack">Next.js, Tally and ERP sync, business intelligence, AI alerts</p>
+      <a class="go" href="https://www.retaillink.in/" target="_blank" rel="noopener">Visit retaillink.in</a>
+    </div>
+  </article>
+  <article id="p-tlb">
+    <div class="pic mist" id="pic-tlb" role="img" aria-label="A customer moves from enquiry to source check, site visit, then unit and deal">
+      <div class="box">Enquiry<small>Web form or Zobot chat</small></div>
+      <div class="box">Source check<small>Direct, channel partner or referral</small></div>
+      <div class="box">Site visit<small>Check-in, first visit or revisit</small></div>
+      <div class="box">Unit and deal<small>Linked to the project</small></div>
+    </div>
+    <div>
+      <h3>The Living Blueprint (TLB)</h3>
+      <p class="what">A Zoho CRM build for real-estate sales, from the first enquiry to the site visit and the deal.</p>
+      <p class="hook">The moment a visit is saved, the code knows who came, who sent them and who should greet them.</p>
+      <ul>
+        <li>Wrote Deluge functions that register arrivals, stamp check-in times, tell first visits from revisits and assign a host automatically.</li>
+        <li>Developed source verification for direct, channel partner and referral customers, with time-limited source protection.</li>
+        <li>Created a Zobot for social media channels. Customers can pick their channel partner representative, and each enquiry is saved as a CRM lead.</li>
+      </ul>
+      <p class="stack">Zoho CRM, Deluge, Zoho SalesIQ Zobot, workflow automation</p>
+    </div>
+  </article>
+  <article id="p-isa">
+    <div class="pic sea" id="pic-isa" role="img" aria-label="A new lead goes to one salesperson; if it is not contacted in time it is taken back and given to the next">
+      <div class="box" id="isa-lead">New lead<small>Allocated automatically, with a timer</small></div>
+      <div class="reps"><div class="box">Rep 1</div><div class="box">Rep 2</div><div class="box">Rep 3</div></div>
+      <div class="box">Not contacted in time?<small>The lead moves to the next eligible person</small></div>
+    </div>
+    <div>
+      <h3>ISA</h3>
+      <p class="what">A Zoho sales system for a multi-club sports business selling memberships, academies and personal training.</p>
+      <p class="hook">A lead nobody calls doesn’t go cold. The system hands it on.</p>
+      <ul>
+        <li>Leads are shared out automatically. Any that go untouched are taken back and reassigned.</li>
+        <li>Package prices and discount limits sit in the CRM, and a larger discount needs approval.</li>
+        <li>The project scope also covers collections, monthly targets, incentives and control dashboards for managers.</li>
+      </ul>
+      <p class="stack">Zoho CRM, Zoho Books, Zoho Incentives</p>
+    </div>
+  </article>
+  <article id="p-vault">
+    <div class="pic deep" id="pic-vault" role="img" aria-label="Three role levels: admins, departments and individual users, sharing credentials with view, edit and delete permissions">
+      <div class="box tier">Admins<svg class="lock" viewBox="0 0 22 26" aria-hidden="true"><path d="M6 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="18" height="14" rx="4" fill="#f2c230"/></svg></div><div class="box tier">Departments<svg class="lock" viewBox="0 0 22 26" aria-hidden="true"><path d="M6 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="18" height="14" rx="4" fill="#f2c230"/></svg></div><div class="box tier">Individual users<svg class="lock" viewBox="0 0 22 26" aria-hidden="true"><path d="M6 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><rect x="2" y="11" width="18" height="14" rx="4" fill="#f2c230"/></svg></div>
+      <div class="box sun">Shared credential<small>View, edit and delete are granted separately</small></div>
+    </div>
+    <div>
+      <h3>Password Vault</h3>
+      <p class="what">A credential manager where each person sees only what their role allows. Built at Fluidscapes.</p>
+      <p class="hook">Permissions live in the API, not just in the interface.</p>
+      <ul>
+        <li>Designed and built the REST APIs and backend services, with role-based access control.</li>
+        <li>Implemented JWT authentication and authorization, covering protected routes, sessions and access across user roles.</li>
+        <li>Developed credential sharing with granular permissions, on a data model that supports hierarchical access.</li>
+      </ul>
+      <p class="stack">Node.js, Express.js, MongoDB, React.js, JWT, RBAC</p>
+    </div>
+  </article>
+  <article id="p-maza">
+    <div class="pic yel" id="pic-maza">
+      <p class="fig"><b style="--lv:.5em">40%</b><small>faster application, from client-side caching of API responses</small></p>
+      <p class="fig"><b style="--lv:.56em">30%</b><small>higher user satisfaction scores</small></p>
+    </div>
+    <div>
+      <h3>Mazaphoto</h3>
+      <p class="what">A platform for uploading and sharing photos from events. Built at Fluidscapes.</p>
+      <p class="hook">The fastest API call is the one the browser never has to make.</p>
+      <ul>
+        <li>Built the backend and API layers, including the caching that reduced load times.</li>
+        <li>Designed data handling for a resizable table view, dynamic pagination and shareable event links.</li>
+        <li>Resolved production issues across the stack, including an image upload and compression pipeline that renders better across devices.</li>
+      </ul>
+      <p class="stack">React.js, REST APIs, client-side caching, image compression</p>
+    </div>
+  </article>
+  <article id="p-film">
+    <div class="pic pale" id="pic-film">
+      <div class="box">OpenAI API<small>AI-powered movie search and recommendations</small></div>
+      <div class="box">TMDB API<small>Real-time movie data</small></div>
+      <div class="box">React.js and Tailwind CSS<small>Custom hooks, memoization, responsive UI</small></div>
+      <div class="box">Firebase Hosting<small>Deployment</small></div>
+    </div>
+    <div>
+      <h3>NetflixGPT</h3>
+      <p class="what">A personal project: Netflix-style browsing with an AI that helps you find a film.</p>
+      <p class="hook">Describe the film you’re in the mood for and let the model do the searching.</p>
+      <ul>
+        <li>Connected OpenAI’s GPT API for movie search and recommendations.</li>
+        <li>Kept rendering quick with custom hooks, memoization and a clean component architecture.</li>
+      </ul>
+      <a class="go" href="https://github.com/ashishsingh5056/Netflix-gpt" target="_blank" rel="noopener">See the code on GitHub</a>
+    </div>
+  </article>
+</section>
+
+<style>
+#path{background:var(--ink);color:#fff}
+.voyage{position:relative;margin-top:clamp(12px,2vw,28px)}
+#lane{display:block;width:100vw;height:clamp(170px,17vw,220px);margin-inline:calc(50% - 50vw)}
+.stops{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stops button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 2px 8px;background:none;color:#d3e4ee;line-height:1.3;transition:color .3s}
+.stops b{font-size:18px;font-weight:700;white-space:nowrap}.stops small{font-size:15px;font-weight:500}
+.stops button:hover{color:#fff}.stops .lit b{color:var(--sun)}.stops .lit{color:#fff}
+.stops :focus-visible{outline-offset:-2px}
+.logs{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:clamp(28px,4vw,52px)}
+.logs h3{margin-bottom:14px;font-size:clamp(23px,2.2vw,29px)}
+.ent{position:relative;padding:22px 24px;border-radius:20px;scroll-margin:24px;transition:background .4s}
+.logs ul{margin-inline:-24px}
+.ent.lit{background:rgb(255 255 255/.08)}
+.when{font-weight:600;font-size:16px;color:#8fd8d6;transition:color .4s}.lit .when{color:var(--sun)}
+.ent h4{margin:6px 0 0;font-size:23px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.side h4{font-size:20px}
+.org{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:5px;font-size:17px;font-weight:600;color:#e6f0f5}
+.org span{display:inline-flex;align-items:center;gap:5px;color:#bcd3e0;font-weight:500}
+.org svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.did{margin-top:10px;font-size:17px;line-height:1.5;color:#d3e4ee;max-width:56ch;text-wrap:pretty}
+.side .did{font-size:16px;margin-top:6px}
+.to{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.to a{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:14px;background:rgb(255 255 255/.1);font-size:16px;font-weight:600;text-decoration:none;transition:background .3s,color .3s}.to a:hover{background:var(--sun);color:var(--ink)}
+@media(max-width:820px){.logs{grid-template-columns:minmax(0,1fr)}.logs ul{margin-inline:-12px}.ent{padding:18px 12px}}
+@media(max-width:640px){.stops small{display:none}.stops b{font-size:15px;white-space:normal;width:min-content;min-height:2.6em}#lane{height:192px}}
+</style>
+<canvas class="edge" aria-hidden="true" style="background:#f7fbfb" data-c="#a5dfdd #1b9aa0 #0b2f4a" data-s="#7fcfd2"></canvas>
+<section class="band" id="path">
+  <h2>Experience and education</h2>
+  <div class="voyage">
+    <canvas id="lane" aria-hidden="true"></canvas>
+    <div class="stops" role="group" aria-label="Timeline, 2019 to 2025">
+      <button data-k="btech" aria-pressed="false"><b>2019</b><small>B.Tech</small></button>
+      <button data-k="mern" aria-pressed="false"><b>Jan 2024</b><small>MERN training</small></button>
+      <button data-k="fluid" aria-pressed="false"><b>Dec 2024</b><small>Fluidscapes</small></button>
+      <button data-k="bhav" aria-pressed="false"><b>Aug 2025</b><small>Bhavatah</small></button>
+    </div>
+  </div>
+  <div class="logs">
+    <div>
+      <h3>Experience</h3>
+      <ul>
+        <li class="ent" id="e-bhav" data-k="bhav">
+          <p class="when">Aug 2025 to present</p>
+          <h4>Software Developer</h4>
+          <p class="org">Bhavatah Soft Tech LLP<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gurugram</span></p>
+          <p class="did">Building the CampusKriya school ERP on the MERN stack, the Retaillink distribution platform, and Zoho sales systems for real estate and sports clubs.</p>
+          <p class="to"><a href="#p-campus">CampusKriya</a><a href="#p-retail">Retaillink</a><a href="#p-tlb">TLB</a><a href="#p-isa">ISA</a></p>
+        </li>
+        <li class="ent" id="e-fluid" data-k="fluid">
+          <p class="when">Dec 2024 to Jun 2025</p>
+          <h4>Software Developer</h4>
+          <p class="org">Fluidscapes<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mumbai</span></p>
+          <p class="did">Built the APIs and role-based access for Password Vault, and made Mazaphoto 40% faster with client-side caching.</p>
+          <p class="to"><a href="#p-vault">Password Vault</a><a href="#p-maza">Mazaphoto</a></p>
+        </li>
+      </ul>
+    </div>
+    <div class="side">
+      <h3>Education and training</h3>
+      <ul>
+        <li class="ent" id="e-mern" data-k="mern">
+          <p class="when">Jan to Jun 2024</p>
+          <h4>MERN stack training</h4>
+          <p class="org">JSpiders Institute<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bangalore</span></p>
+          <p class="did">REST API design, JWT, Redux and secure backends.</p>
+        </li>
+        <li class="ent" id="e-btech" data-k="btech">
+          <p class="when">2019 to 2023</p>
+          <h4>B.Tech, Electronics and Communications</h4>
+          <p class="org">Techno Main Saltlake<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kolkata</span></p>
+          <p class="did">CGPA 8.5 out of 10.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#skills{background:#bfe6e5}
+.intro{margin-top:18px;font-size:20px;line-height:1.45;max-width:31em;text-wrap:pretty}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,400px);gap:clamp(56px,8vw,120px);align-items:start;margin-top:clamp(30px,4vw,54px)}
+.grp,.soft{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 16px}
+.grp+.grp{margin-top:26px}
+.lab{font-weight:600;font-size:16px;line-height:46px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.sk{min-height:46px;padding:0 18px;border-radius:14px;background:#f7fbfb;color:var(--ink);font-weight:600;font-size:17px;letter-spacing:-.01em;transition:background .3s,color .3s,transform .45s var(--ease)}
+.sk:hover{transform:translateY(-2px)}.sk:active{transform:scale(.97)}
+.sk.lit{background:var(--sun)}
+.pick .sk:not(.lit){background:#d3eeed;color:#35596e}
+#skills .sk:focus-visible{outline-color:var(--ink);outline-offset:3px}
+.softs{margin-top:34px;display:grid;gap:12px}.soft .lab{line-height:1.5}.soft p{font-size:16px;line-height:1.5}
+.log{position:sticky;top:24px;background:var(--ink);color:#fff;border-radius:28px;padding:26px 0 12px}
+.log header{padding:0 26px 18px}
+.log header p{font:800 27px/1.1 "Mona Sans",Figtree,sans-serif;font-stretch:125%;letter-spacing:-.03em}
+.log header small{display:block;margin-top:8px;font-size:16px;color:#bcd3e0}
+.log li{position:relative;display:flex;align-items:center;border-top:1px solid rgb(255 255 255/.14);transition:background .35s}
+.log li::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--ink);transform:scale(0);transition:transform .45s var(--ease)}
+.log li.lit{background:rgb(255 255 255/.09)}.log li.lit::before{transform:none}
+.pj{flex:1;min-height:66px;padding:10px 8px 10px 26px;background:none;color:#a9c3d2;text-align:left;line-height:1.3;transition:color .3s}
+.pj b{display:block;font-size:18px;font-weight:700}.pj small{display:block;font-size:15px;font-weight:500}
+.pj:hover,.lit .pj{color:#fff}.lit .pj b{color:var(--sun)}
+.log a{flex:none;display:grid;place-items:center;width:46px;height:46px;margin-right:14px;border-radius:50%;color:#a9c3d2;transition:background .3s,color .3s}.log a:hover{background:rgb(255 255 255/.14);color:#fff}.lit a{color:#fff}
+.log svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.log :focus-visible{outline-offset:-3px}
+article{scroll-margin-top:32px}
+@media(max-width:980px){.map{grid-template-columns:minmax(0,1fr)}.log{position:relative;top:0;border-radius:22px;padding-top:20px}.log header,.pj{padding-left:20px}.log li::before{display:none}.grp .log{grid-column:1/-1;margin-top:8px}.log.few li:not(.lit){display:none}}
+@media(max-width:640px){.grp,.soft{grid-template-columns:minmax(0,1fr);gap:4px}.lab{line-height:32px}.sk{padding:0 15px;font-size:16px}.chips{gap:8px}.softs{gap:18px}}
+</style>
+<canvas class="edge" aria-hidden="true" style="background:#0b2f4a" data-c="#155a78 #1b9aa0 #bfe6e5" data-s="#fff"></canvas>
+<section class="band" id="skills">
+  <canvas id="deep" aria-hidden="true"></canvas>
+  <h2>What I work with</h2>
+  <p class="intro">Pick a skill to see where I’ve used it, or pick a project to see what it’s built with.</p>
+  <div class="map" id="map">
+    <div id="kit">
+      <div class="grp" role="group" aria-labelledby="g0"><p class="lab" id="g0">Frontend</p><div class="chips"><button class="sk" aria-pressed="false">React.js</button><button class="sk" aria-pressed="false">Next.js</button><button class="sk" aria-pressed="false">Redux</button><button class="sk" aria-pressed="false">Tailwind CSS</button><button class="sk" aria-pressed="false">HTML5</button><button class="sk" aria-pressed="false">Responsive design</button></div></div>
+      <div class="grp" role="group" aria-labelledby="g1"><p class="lab" id="g1">Backend</p><div class="chips"><button class="sk" aria-pressed="false">Node.js</button><button class="sk" aria-pressed="false">Express.js</button><button class="sk" aria-pressed="false">MongoDB</button><button class="sk" aria-pressed="false">REST API design</button><button class="sk" aria-pressed="false">JWT authentication</button><button class="sk" aria-pressed="false">RBAC</button><button class="sk" aria-pressed="false">WebSockets</button></div></div>
+      <div class="grp" role="group" aria-labelledby="g2"><p class="lab" id="g2">Zoho</p><div class="chips"><button class="sk" aria-pressed="false">Zoho CRM</button><button class="sk" aria-pressed="false">Deluge</button><button class="sk" aria-pressed="false">SalesIQ and Zobot</button><button class="sk" aria-pressed="false">Zoho Desk</button><button class="sk" aria-pressed="false">Zoho Books</button><button class="sk" aria-pressed="false">Zoho People</button><button class="sk" aria-pressed="false">Zoho Recruit</button></div></div>
+      <div class="grp" role="group" aria-labelledby="g3"><p class="lab" id="g3">Languages</p><div class="chips"><button class="sk" aria-pressed="false">JavaScript (ES6+)</button><button class="sk" aria-pressed="false">TypeScript</button><button class="sk" aria-pressed="false">Python</button></div></div>
+      <div class="grp" role="group" aria-labelledby="g4"><p class="lab" id="g4">Tools</p><div class="chips"><button class="sk" aria-pressed="false">Git</button><button class="sk" aria-pressed="false">GitHub</button><button class="sk" aria-pressed="false">Firebase</button><button class="sk" aria-pressed="false">Postman</button><button class="sk" aria-pressed="false">VS Code</button><button class="sk" aria-pressed="false">CI/CD</button></div></div>
+      <div class="softs">
+        <div class="soft"><p class="lab">Practices</p><p>Debugging and production support, clean and reliable code, AI&#8209;assisted development</p></div>
+        <div class="soft"><p class="lab">With people</p><p>Problem solving, teamwork, leadership, public speaking</p></div>
+      </div>
+    </div>
+    <div class="log" id="log">
+      <header aria-live="polite"><p id="log-name">Seven projects</p><small id="log-note">Choose one to see its stack</small></header>
+      <ul>
+        <li data-p="campus"><button class="pj" aria-pressed="false"><b>CampusKriya</b><small>School ERP</small></button><a href="#p-campus" aria-label="Go to CampusKriya in Selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li data-p="retail"><button class="pj" aria-pressed="false"><b>Retaillink</b><small>B2B distribution platform</small></button><a href="#p-retail" aria-label="Go to Retaillink in Selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li data-p="tlb"><button class="pj" aria-pressed="false"><b>The Living Blueprint</b><small>Real-estate CRM</small></button><a href="#p-tlb" aria-label="Go to The Living Blueprint in Selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li data-p="isa"><button class="pj" aria-pressed="false"><b>ISA</b><small>Sports club sales system</small></button><a href="#p-isa" aria-label="Go to ISA in Selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li data-p="vault"><button class="pj" aria-pressed="false"><b>Password Vault</b><small>Credential manager</small></button><a href="#p-vault" aria-label="Go to Password Vault in Selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li data-p="maza"><button class="pj" aria-pressed="false"><b>Mazaphoto</b><small>Event photo sharing</small></button><a href="#p-maza" aria-label="Go to Mazaphoto in Selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+        <li data-p="film"><button class="pj" aria-pressed="false"><b>NetflixGPT</b><small>AI film search</small></button><a href="#p-film" aria-label="Go to NetflixGPT in Selected work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#contact{background:var(--sun)}
+#contact :focus-visible{outline-color:var(--ink)}
+.reach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
+.reach .say{margin-top:20px;font-size:20px;line-height:1.5;max-width:25em;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;font-weight:600;font-size:18px;text-decoration:none;background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--ink);transition:background .3s,color .3s}
+.btn:hover{background:#15486d}.btn.line{background:none;color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.btn svg,.ways svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ways{background:var(--ink);color:#fff;border-radius:28px;padding:10px clamp(18px,2.4vw,34px)}
+.ways li{display:flex;align-items:center;gap:18px;padding:18px 0}.ways li+li{border-top:1px solid rgb(255 255 255/.16)}
+.ways svg{color:var(--sun);width:26px;height:26px}
+.ways a{flex:1;text-decoration:none;font-size:clamp(17px,1.55vw,21px);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ways small{display:block;font-size:15px;font-weight:500;color:#bcd3e0}
+.ways a span{background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 2px no-repeat;transition:background-size .45s var(--ease)}.ways a:hover span{background-size:100% 2px}
+.copy{flex:none;min-height:44px;min-width:78px;padding:0 16px;border-radius:99px;background:rgb(255 255 255/.12);color:#fff;font-size:15px;font-weight:600;transition:background .3s}.copy:hover{background:rgb(255 255 255/.24)}
+#contact .ways :focus-visible{outline-color:var(--sun);outline-offset:3px}
+.minor{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:26px}
+.minor>*{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;color:var(--ink);font-weight:600;font-size:16px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+@media(max-width:900px){.reach{grid-template-columns:minmax(0,1fr)}}
+.ways a.out{display:flex;align-items:center;justify-content:space-between;gap:12px}.ways a.out svg{width:22px;height:22px;color:#fff;margin-right:6px;transition:transform .45s var(--ease)}.ways a.out:hover svg{transform:translate(2px,-2px)}
+@media(max-width:480px){.ways li{gap:10px}.ways svg{width:22px;height:22px}.ways a{font-size:min(16px,3.9vw)}.ways{margin-inline:-6px}.copy{min-width:0;width:66px;padding:0}}
+</style>
+<canvas class="edge" aria-hidden="true" style="background:#bfe6e5" data-c="#74cbc7 #0e8f95 #f2c230" data-s="#fff"></canvas>
+<footer class="band" id="contact">
+  <div class="reach">
+    <div>
+      <h2>Let’s build something</h2>
+      <p class="say">I’m based in Gurugram, India, and looking for a challenging role on a high&#8209;performance engineering team.</p>
+      <div class="acts"><a class="btn" href="mailto:ashishsingh.tmsl@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>Email me</a><a class="btn line" href="tel:+918340699362"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5H5.6A2.1 2.1 0 0 0 3.5 5.8 16.2 16.2 0 0 0 18.2 20.5a2.1 2.1 0 0 0 2.3-2.1v-2.9l-4.6-1.8-1.9 2.2a13 13 0 0 1-5.9-5.9l2.2-1.9z"/></svg>Call me</a></div>
+      <div class="minor"><a href="#hero">Back to the water</a><button id="still">Pause motion</button></div>
+    </div>
+    <ul class="ways">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg><a href="mailto:ashishsingh.tmsl@gmail.com"><small>Email</small><span>ashishsingh.tmsl@gmail.com</span></a><button class="copy" data-v="ashishsingh.tmsl@gmail.com" aria-label="Copy email address">Copy</button></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5H5.6A2.1 2.1 0 0 0 3.5 5.8 16.2 16.2 0 0 0 18.2 20.5a2.1 2.1 0 0 0 2.3-2.1v-2.9l-4.6-1.8-1.9 2.2a13 13 0 0 1-5.9-5.9l2.2-1.9z"/></svg><a href="tel:+918340699362"><small>Phone</small><span>+91 83406 99362</span></a><button class="copy" data-v="+918340699362" aria-label="Copy phone number">Copy</button></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></svg><a href="https://www.linkedin.com/in/ashish-singh-a883ab217/" class="out" target="_blank" rel="noopener"><div><small>LinkedIn</small><span>Ashish Singh</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><a href="https://github.com/ashishsingh5056" class="out" target="_blank" rel="noopener"><div><small>GitHub</small><span>ashishsingh5056</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></li>
+    </ul>
+  </div>
+  <p id="said" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+  <canvas id="last" aria-hidden="true"></canvas>
+</footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const say=document.getElementById('said');try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied';say.textContent='Copied '+b.dataset.v}catch{b.textContent='Failed';say.textContent='Could not copy. Select the text instead.'}setTimeout(()=>{b.textContent='Copy';say.textContent=''},2200)});
+</script>
+<script>
+/* Ocean motion for the sections below the hero. Every scene is a 2D canvas that only runs while it is on screen. */
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,{sin,cos,min,max,PI}=Math;
+const lim=(x,a,b)=>min(b,max(a,x)),ease=x=>{x=lim(x,0,1);return x*x*(3-2*x)};
+const scenes=[];let paused=calm,loop=0,then=0,clock=3;
+const scene=(cv,draw)=>{if(!cv)return;const s={cv,draw,c:cv.getContext('2d'),on:false,w:0,h:0};scenes.push(s);
+  new ResizeObserver(()=>{const r=min(devicePixelRatio||1,1.75);s.w=cv.clientWidth;s.h=cv.clientHeight;cv.width=s.w*r;cv.height=s.h*r;s.r=r;paint(s,0)}).observe(cv);
+  new IntersectionObserver(e=>{s.on=e[e.length-1].isIntersecting;wake()},{rootMargin:'60px'}).observe(cv)};
+const paint=(s,dt)=>{if(!s.w||!s.h)return;s.c.setTransform(s.r,0,0,s.r,0,0);s.c.clearRect(0,0,s.w,s.h);s.draw(s.c,s.w,s.h,clock,dt,s)};
+const run=now=>{const dt=min(.05,(now-then)/1000);then=now;clock+=dt;for(const s of scenes)if(s.on)paint(s,dt);loop=paused||document.hidden||!scenes.some(s=>s.on)?0:requestAnimationFrame(run)};
+const wake=()=>{if(!loop&&!paused&&!document.hidden&&scenes.some(s=>s.on)){then=performance.now();loop=requestAnimationFrame(run)}};
+document.addEventListener('visibilitychange',wake);
+
+/* peaked swell: sharp crests, long troughs */
+const swell=(x,t,l)=>{const p=x/l.len*TAU+t*l.v+(l.o||0);return-l.a*(1.55*Math.exp(1.3*(sin(p)-1))-.5+.22*sin(p*2.3-t*1.1))};
+const sea=(c,w,h,t,l)=>{c.beginPath();c.moveTo(0,h+2);for(let x=0;x<=w+6;x+=6)c.lineTo(x,l.y+swell(x,t,l));c.lineTo(w+6,h+2);c.fillStyle=l.c;c.fill();
+  if(l.foam){c.beginPath();for(let x=0;x<=w+6;x+=6){const y=l.y+swell(x,t,l)+1.5;x?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle=l.foam;c.lineWidth=3;c.setLineDash([46,18,90,30,20,26]);c.lineDashOffset=-t*14;c.stroke();c.setLineDash([])}};
+const shape=(c,f,pts)=>{c.beginPath();c.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=4)c.quadraticCurveTo(pts[i],pts[i+1],pts[i+2],pts[i+3]);c.closePath();c.fillStyle=f;c.fill()};
+const line=(c,col,wd,...p)=>{c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.strokeStyle=col;c.lineWidth=wd;c.lineCap=c.lineJoin='round';c.stroke()};
+/* side view of the rider from the landing scene, 100 units long, facing right */
+const ski=(c,x,y,size,rot=0,face=1,tuck=0)=>{const S='#191d22',Y='#ffb60f';c.save();c.translate(x,y);c.rotate(rot);c.scale(size/100*face,size/100);
+  shape(c,'#14181c',[-46,-3,-40,9,0,9,34,8,52,-10]);
+  shape(c,Y,[-48,-9,-48,1,-10,2,36,2,55,-15,20,-9,-48,-9]);
+  shape(c,'#fff',[-48,-16,-20,-17,-4,-18,8,-30,20,-31,40,-28,56,-16,34,-6,-48,-8]);
+  shape(c,'#14181c',[-40,-17,-36,-27,-22,-27,-8,-26,0,-19]);shape(c,'#14181c',[8,-27,14,-33,22,-32,20,-26,14,-23]);
+  const b=tuck*5;line(c,'#59636b',3.4,14,-30,9,-41);
+  line(c,S,8.5,-18,-31+b,3,-31+b*.4,-7,-15);line(c,S,7,-7,-14,2,-14);line(c,S,14,-18,-34+b,-6,-55+b);line(c,Y,4.5,-11,-49+b,-3,-56+b);
+  line(c,S,6,-4,-54+b,-1,-43+b*.6,9,-41);
+  c.beginPath();c.arc(1,-68+b,8.5,0,TAU);c.fillStyle='#fff';c.fill();c.beginPath();c.arc(1,-68+b,8.5,PI*1.05,PI*1.75);c.fillStyle=Y;c.fill();line(c,'#0a0d10',5,4,-67+b,8,-66.5+b);c.restore()};
+/* spray shared by any scene that has a ski */
+const spray=(s,c,dt,col)=>{s.p=s.p||[];c.fillStyle=col;s.p=s.p.filter(q=>(q.l-=dt)>0);for(const q of s.p){q.vy+=260*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;c.globalAlpha=min(1,q.l*2.4);c.beginPath();c.arc(q.x,q.y,q.r*(.5+q.l),0,TAU);c.fill()}c.globalAlpha=1};
+const splash=(s,n,x,y,dir,f=1)=>{for(let i=0;i<n;i++)s.p.push({x:x+(Math.random()-.5)*8,y:y-2,vx:-dir*(30+Math.random()*120)*f,vy:-(30+Math.random()*110)*f,r:1.2+Math.random()*3.2,l:.35+Math.random()*.5})};
+const bubbles=(s,c,w,h,dt,n,col,top=0)=>{s.b=s.b||Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:2+Math.random()**2*9,v:.6+Math.random()}));c.strokeStyle=col;c.lineWidth=1.6;for(const b of s.b){b.y-=dt*b.v*26/h;if(b.y*h<top){b.y=1.04;b.x=Math.random()}const x=b.x*w+sin(clock*b.v*1.6+b.r*9)*6,y=b.y*h;c.beginPath();c.arc(x,y,b.r,0,TAU);c.stroke();c.beginPath();c.arc(x,y,b.r*.62,PI*1.1,PI*1.5);c.stroke()}};
+
+/* 1. section edges: the ski crosses as the visitor scrolls and flips in the middle */
+document.querySelectorAll('canvas.edge').forEach(cv=>{const col=cv.dataset.c.split(' ');let p=-1,face=1;
+  scene(cv,(c,w,h,t,dt,s)=>{const a=h*.085,L=max(300,w*.36),rect=cv.getBoundingClientRect(),goal=calm?.5:lim((innerHeight-rect.top)/(innerHeight+h),0,1);
+    if(p<0)p=goal;const old=p;p+=(goal-p)*(1-Math.exp(-3.2*dt));const v=dt?(p-old)/dt*w:0;if(Math.abs(v)>14)face=Math.sign(v);
+    const B={y:h*.55,a:a*1.15,len:L*1.25,v:-.55,o:1,c:col[0]},M={y:h*.68,a:a*1.2,len:L,v:-.9,c:col[1],foam:'rgb(255 255 255/.75)'},F={y:h*.88,a:a*.8,len:L*.8,v:-1.2,o:2,c:col[2]};
+    sea(c,w,h,t,B);sea(c,w,h,t,M);
+    const size=lim(w*.1,74,128),x=-size+(w+size*2)*lim((p-.12)/.76,0,1)+sin(t*.8)*5,j=lim((p-.4)/.2,0,1),air=j>0&&j<1,y0=M.y+swell(x,t,M),slope=Math.atan2(swell(x+14,t,M)-swell(x-14,t,M),28);
+    const y=y0-sin(j*PI)*h*.34+size*.04,rot=air?slope*(1-sin(j*PI))-face*0-TAU*ease(j):slope;
+    s.p=s.p||[];if(dt&&!air&&Math.abs(v)>25)splash(s,min(4,Math.round(Math.abs(v)*dt*.35)+1),x-face*size*.45,y,face,lim(Math.abs(v)/300,.4,1.3));if(dt&&s.air&&!air)splash(s,26,x,y,0.4,1.4);s.air=air;
+    spray(s,c,dt,cv.dataset.s||'#fff');ski(c,x,y,size,rot,face,air?1:.2);sea(c,w,h,t,F)})});
+/* foam lapping over the foot of the landing scene */
+scene(document.getElementById('swash'),(c,w,h,t)=>{const L=max(260,w*.3);sea(c,w,h,t,{y:h*.5+sin(t*.7)*3,a:7,len:L,v:-.8,c:'rgb(255 255 255/.45)'});sea(c,w,h,t,{y:h*.68,a:5,len:L*.7,v:.7,c:'#f7fbfb'})});
+
+/* 2. project pictures */
+const pics=[...document.querySelectorAll('.pic')];pics.forEach(p=>{const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');p.prepend(cv)});const PC=n=>document.querySelector('#pic-'+n+'>canvas');
+const box=(p,el)=>{const a=p.getBoundingClientRect(),b=el.getBoundingClientRect();return{l:b.left-a.left,r:b.right-a.left,t:b.top-a.top,b:b.bottom-a.top,m:(b.left+b.right)/2-a.left}};
+/* CampusKriya: requests float through the queue; every third one is turned back, retried and sent by email */
+{const p=pics[0],[A,Q,Z,E]=p.querySelectorAll('.box');p.classList.add('live');const drops=[];let n=0,due=0;
+scene(p.querySelector('canvas'),(c,w,h,t,dt)=>{sea(c,w,h,t,{y:h*.3,a:9,len:w*.9,v:-.5,c:'rgb(255 255 255/.05)'});sea(c,w,h,t,{y:h*.62,a:10,len:w*.7,v:.6,o:2,c:'rgb(3 40 56/.28)'});
+  const a=box(p,A),q=box(p,Q),z=box(p,Z),e=box(p,E),pipe=(x,y0,y1)=>{c.lineCap='round';c.strokeStyle='rgb(255 255 255/.22)';c.lineWidth=14;c.beginPath();c.moveTo(x,y0+8);c.lineTo(x,y1-8);c.stroke()};
+  pipe(q.m,a.b,q.t);pipe(z.m,q.b,z.t);pipe(e.m,q.b,e.t);
+  const paths=[[[q.m,a.b-10],[q.m,q.t+16],[z.m,q.b-16],[z.m,z.t+12]],[[q.m,a.b-10],[q.m,q.t+16],[z.m,q.b-16],[z.m,z.t-9],[z.m,q.b-16],[e.m,q.b-16],[e.m,e.t+12]]];
+  if(calm&&!drops.length)drops.push({k:0,d:30},{k:1,d:0});
+  due-=dt;if(due<0&&dt){drops.push({k:n++%3===2?1:0,d:0});due=1.15}
+  for(let i=drops.length;i--;){const o=drops[i],P=paths[o.k];o.d+=dt*78;let d=o.d,x,y,done=true,seg=0;for(let j=1;j<P.length;j++){const L=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]);if(d<L){x=P[j-1][0]+(P[j][0]-P[j-1][0])*d/L;y=P[j-1][1]+(P[j][1]-P[j-1][1])*d/L;done=false;seg=j;break}d-=L}
+    if(done){drops.splice(i,1);continue}const back=o.k&&seg>3;c.beginPath();c.arc(x,y,6.5,0,TAU);c.fillStyle=back?'#ff8a5c':'#fff';c.fill();c.beginPath();c.arc(x,y,6.5+(t*14+i*5)%9,0,TAU);c.strokeStyle='rgb(255 255 255/.35)';c.lineWidth=1.5;c.stroke()}})}
+/* Retaillink: the water is the shop's used credit; an order past the limit is held */
+{const $=i=>document.getElementById(i),cv=PC('retail'),MAX=50000;let used=20000,lv=.4,hot=0,stop=false;
+const say=(m,st)=>{stop=st;$('cr-left').textContent='₹'+(MAX-used).toLocaleString('en-IN');$('cr-say').textContent=m;$('cr-box').classList.toggle('stop',st);const s=scenes.find(s=>s.cv===cv);if(s&&!loop){lv=used/MAX;hot=st?1:0;paint(s,0)}};
+document.querySelectorAll('.goods button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;if(used+v>MAX)say('Order held. It would go over the credit limit.',true);else{used+=v;say(used===MAX?'Added. The limit is fully used.':'Added to the order.',false)}});
+$('cr-reset').onclick=()=>{used=20000;say('Order open. Try to go past the limit.',false)};
+scene(cv,(c,w,h,t,dt)=>{lv+=(used/MAX-lv)*(1-Math.exp(-3*dt));hot+=((stop?1:0)-hot)*(1-Math.exp(-6*dt));const y=h*(1-lv*.86),a=7+hot*5;
+  sea(c,w,h,t,{y:y-9,a,len:w*.8,v:-.7,o:2,c:'#155a78'});sea(c,w,h,t,{y,a,len:w*.62,v:-1.1,c:'#0a6a76',foam:hot>.3?'#ff8a5c':'rgb(255 255 255/.7)'})})}
+/* TLB: the ski carries a customer along the journey, lighting each step */
+{const steps=[...document.querySelectorAll('#pic-tlb .box')];
+scene(PC('tlb'),(c,w,h,t,dt,s)=>{const z=lim(w*.17,62,92),q=calm?.9:(t%10)/10,x=-z+(w+z*2)*q,l={y:h-62,a:8,len:max(220,w*.6),v:-.9,c:'#27a9a8',foam:'rgb(255 255 255/.8)'},n=min(3,floor4(q));
+  steps.forEach((b,i)=>b.classList.toggle('lit',i===n));const y=l.y+swell(x,t,l);s.p=s.p||[];if(dt)splash(s,2,x-z*.45,y,1,.7);
+  sea(c,w,h,t,{...l,y:h-76,o:2,v:-.6,c:'#8fd8d6',foam:0});spray(s,c,dt,'#fff');ski(c,x,y+3,z,Math.atan2(swell(x+9,t,l)-swell(x-9,t,l),18));sea(c,w,h,t,l);sea(c,w,h,t,{y:h-26,a:6,len:w*.5,v:-1.2,o:1,c:'#0e8f95'})});
+function floor4(q){return Math.floor(q*4)}}
+/* ISA: a lead waits with one rep, times out, goes back and is picked up by the next */
+{const p=document.getElementById('pic-isa'),lead=document.getElementById('isa-lead'),reps=[...p.querySelectorAll('.reps .box')];
+scene(PC('isa'),(c,w,h,t)=>{sea(c,w,h,t,{y:h*.4,a:9,len:w*.9,v:-.5,c:'rgb(255 255 255/.05)'});sea(c,w,h,t,{y:h*.75,a:10,len:w*.7,v:.6,o:2,c:'rgb(3 40 56/.28)'});
+  const a=box(p,lead),B=reps.map(b=>box(p,b)),bus=(a.b+B[0].t)/2,T=calm?6.6:t%8,k=calm?0:Math.floor(t/8)%3,A=B[k],N=B[(k+1)%3];
+  c.strokeStyle='rgb(255 255 255/.22)';c.lineWidth=12;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(a.m,a.b+7);c.lineTo(a.m,bus);c.moveTo(B[0].m,B[0].t-7);c.lineTo(B[0].m,bus);c.lineTo(B[2].m,bus);c.lineTo(B[2].m,B[2].t-7);c.moveTo(B[1].m,bus);c.lineTo(B[1].m,B[1].t-7);c.stroke();
+  const go=(P,f)=>{const L=P.slice(1).map((q,i)=>Math.hypot(q[0]-P[i][0],q[1]-P[i][1]));let d=f*L.reduce((x,y)=>x+y,0);for(let i=0;i<L.length;i++){if(d<=L[i]||i===L.length-1){const g=L[i]?min(1,d/L[i]):1;return[P[i][0]+(P[i+1][0]-P[i][0])*g,P[i][1]+(P[i+1][1]-P[i][1])*g]}d-=L[i]}};
+  const at=A.t-7,wait=T>1.6&&T<4,late=T>=4&&T<5.8,[x,y]=T<1.6?go([[a.m,a.b+7],[a.m,bus],[A.m,bus],[A.m,at]],ease(T/1.6)):wait?[A.m,at]:go([[A.m,at],[A.m,bus],[N.m,bus],[N.m,at]],ease((T-4)/1.8));
+  reps.forEach((b,i)=>b.classList.toggle('lit',T>=5.8&&i===(k+1)%3));
+  c.beginPath();c.arc(x,y,7,0,TAU);c.fillStyle=late?'#ff8a5c':'#fff';c.fill();if(wait){c.beginPath();c.arc(x,y,12,-PI/2,-PI/2+TAU*(1-(T-1.6)/2.4));c.strokeStyle='#f2c230';c.lineWidth=3;c.stroke()}})}
+/* Password Vault: deep water, light from above, locks opening level by level (CSS) */
+const rays=(c,w,h,t,k)=>{for(let i=0;i<5;i++){const x=w*(.05+i*.24)+sin(t*.35+i*1.7)*w*.05,b=w*(.05+.03*sin(t*.5+i));const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,`rgb(${k}/0)`);g.addColorStop(.18,`rgb(${k}/${.17+.06*sin(t*.6+i*2)})`);g.addColorStop(1,`rgb(${k}/0)`);c.fillStyle=g;c.beginPath();c.moveTo(x-b*.4,0);c.lineTo(x+b,0);c.lineTo(x+b*2-w*.16,h);c.lineTo(x-b-w*.16,h);c.fill()}};
+scene(PC('vault'),(c,w,h,t,dt,s)=>{rays(c,w,h,t,'80 210 215');bubbles(s,c,w,h,dt,16,'rgb(160 230 235/.45)')});
+/* Mazaphoto: event photos drifting in */
+{const photo=(c,x,y,s,r,k)=>{c.save();c.translate(x,y);c.rotate(r);c.fillStyle='rgb(11 47 74/.18)';c.fillRect(-s*.5+4,-s*.58+5,s,s*1.16);c.fillStyle='#fff';c.fillRect(-s*.5,-s*.58,s,s*1.16);const g=c.createLinearGradient(0,-s*.5,0,s*.3);g.addColorStop(0,['#1f62a5','#0a7680','#ff8a5c'][k]);g.addColorStop(1,['#a9d8ec','#5fd3c4','#ffe08a'][k]);c.fillStyle=g;c.beginPath();c.rect(-s*.42,-s*.5,s*.84,s*.8);c.fill();c.clip();c.fillStyle=k===2?'#fff3c4':'#ffd64d';c.beginPath();c.arc(s*(.2-k*.16),-s*.2,s*.1,0,TAU);c.fill();c.fillStyle=['#0f7f8c','#0b2f4a','#0a7680'][k];c.beginPath();c.moveTo(-s*.42,s*.3);c.lineTo(-s*.42,s*.1);c.quadraticCurveTo(-s*.1,-s*.2+k*s*.06,s*.08,s*.1);c.quadraticCurveTo(s*.25,0,s*.42,s*.12);c.lineTo(s*.42,s*.3);c.fill();c.restore()};
+scene(PC('maza'),(c,w,h,t)=>{const l={y:h*.8,a:9,len:w*.75,v:-.8,c:'#ffd968'},m={y:h*.9,a:7,len:w*.55,v:-1.1,o:2,c:'#ffe38f'},s=lim(w*.22,62,118);
+  sea(c,w,h,t,l);for(let i=0;i<3;i++){const x=w*(.97-i*.01)-s*.55-(i%2)*s*.2,y=h*(.2+i*.27)+sin(t*.9+i*2)*7;photo(c,x,y,s,sin(t*.6+i*2.1)*.09+(i%2?-.12:.1),i)}sea(c,w,h,t,m)})}
+/* NetflixGPT: the four parts ride the swell as floats (CSS bob), ski passing behind */
+scene(PC('film'),(c,w,h,t,dt,s)=>{const l={y:80,a:8,len:w*.7,v:-.8,c:'#8fd8d6',foam:'rgb(255 255 255/.8)'},z=lim(w*.15,56,78),x=((t*46)%(w+z*3))-z*1.5;s.p=s.p||[];const y=l.y+swell(x,t,l);if(dt)splash(s,1,x-z*.45,y,1,.6);spray(s,c,dt,'#fff');sea(c,w,h,t,{...l,y:68,o:2,c:'#b2e3e1',foam:0});ski(c,x,y+2,z,Math.atan2(swell(x+9,t,l)-swell(x-9,t,l),18));sea(c,w,h,t,l);sea(c,w,h,t,{y:h*.6,a:10,len:w*.6,v:.7,c:'#6cc5c4'})});
+
+/* 3. timeline: one stretch of water with a buoy per stop; the ski rides to whichever entry is chosen */
+{const lane=document.getElementById('lane'),stops=[...document.querySelectorAll('.stops button')],ents=[...document.querySelectorAll('.ent')];
+let sel='bhav',target=calm?'bhav':'btech',x=null,face=1;
+const mark=k=>{target=k;for(const o of [...stops,...ents])o.classList.toggle('lit',o.dataset.k===k);const s=scenes.find(s=>s.cv===lane);if(s&&!loop){x=null;paint(s,0)}};
+const choose=k=>{sel=k;for(const b of stops)b.setAttribute('aria-pressed',b.dataset.k===k);mark(k)};
+for(const o of [...stops,...ents])o.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')mark(o.dataset.k)});
+for(const el of [document.querySelector('.stops'),document.querySelector('.logs')])el.addEventListener('pointerleave',()=>mark(sel));
+for(const b of stops)b.onclick=()=>{choose(b.dataset.k);document.getElementById('e-'+b.dataset.k).scrollIntoView({block:'nearest',behavior:calm?'instant':'smooth'})};
+for(const e of ents)e.onclick=()=>choose(e.dataset.k);
+choose(sel);
+if(!calm){target='btech';const io=new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){io.disconnect();if(target==='btech')target=sel}},{threshold:.8});io.observe(lane)}
+scene(lane,(c,w,h,t,dt,s)=>{const o=lane.getBoundingClientRect().left,xs=stops.map(b=>{const r=b.getBoundingClientRect();return(r.left+r.right)/2-o}),goal=xs[stops.findIndex(b=>b.dataset.k===target)];
+  if(x===null)x=goal;const v=lim((goal-x)*2.6,-w*.42,w*.42);x+=v*dt;if(Math.abs(v)>12)face=Math.sign(v);const fast=Math.abs(v)>25;
+  const z=lim(w*.075,62,100),y0=h*.5,G=(a,b)=>{const g=c.createLinearGradient(0,y0-10,0,h*.97);g.addColorStop(0,a);g.addColorStop(b,'#0b2f4a');return g};
+  const B={y:y0-9,a:6,len:max(260,w*.26),v:-.6,o:2,c:G('#155a78',.7)},M={y:y0,a:6,len:max(200,w*.2),v:-1,c:G('#1b8f98',.62),foam:'rgb(255 255 255/.7)'};
+  sea(c,w,h,t,B);
+  xs.forEach((bx,i)=>{const on=stops[i].dataset.k===target,y=M.y+swell(bx,t,M);c.save();c.translate(bx,y+3);c.rotate(sin(t*1.3+i*2)*.1);c.lineJoin='round';
+    shape(c,on?'#f2c230':'#ff8a5c',[-11,0,-9,-14,-4,-27,0,-28,4,-27,9,-14,11,0]);line(c,'#fff',5,-7.5,-13,7.5,-13);line(c,on?'#f2c230':'#ff8a5c',2.5,0,-27,0,-35);c.beginPath();c.arc(0,-37,on?4.5+sin(t*4):3,0,TAU);c.fillStyle='#fff';c.fill();c.restore()});
+  s.p=s.p||[];const y=M.y+swell(x,t,M),slope=Math.atan2(swell(x+10,t,M)-swell(x-10,t,M),20);if(dt&&fast)splash(s,3,x-face*z*.45,y,face,lim(Math.abs(v)/260,.4,1.1));spray(s,c,dt,'#d9f3f3');
+  ski(c,x,y+4,z,slope-(fast?face*.08:0),face,fast?.8:.1);sea(c,w,h,t,M)})}
+
+/* 4. skills: pick a skill and currents run to the projects that use it; pick a project and they run back */
+{const USED={
+'Next.js':{retail:'Front end of the live site'},
+'React.js':{campus:'Modules for admissions, fees and payroll',retail:'Interface, through Next.js',vault:'Interface for the credential manager',maza:'Resizable table view and pagination',film:'Custom hooks and memoization'},
+'Tailwind CSS':{campus:'Responsive interface styling',film:'Responsive interface styling'},
+'Responsive design':{campus:'Mobile page length cut by 30%',maza:'Images that render well on any device',film:'Layouts for every screen size'},
+'Node.js':{campus:'Backend for the ERP modules',vault:'REST APIs and backend services'},
+'Express.js':{campus:'REST APIs for the ERP modules',vault:'Protected routes and access checks'},
+'MongoDB':{campus:'Many schools on a single deployment',vault:'Data model for hierarchical access'},
+'REST API design':{campus:'Admissions, attendance, fees and more',vault:'Credential APIs with role checks',maza:'API layer with cached responses'},
+'JWT authentication':{vault:'Sessions and protected routes'},
+'RBAC':{vault:'Admins, departments and single users'},
+'Zoho CRM':{tlb:'From first enquiry to the deal',isa:'Lead allocation and discount limits'},
+'Deluge':{tlb:'Check-ins, revisits and host assignment'},
+'SalesIQ and Zobot':{campus:'Live chat for school support',tlb:'Zobot that saves enquiries as leads'},
+'Zoho Desk':{campus:'Automated support tickets'},
+'Zoho Books':{isa:'Part of the club sales system'},
+'JavaScript (ES6+)':{campus:'React.js and Node.js',vault:'React.js and Node.js',maza:'React.js',film:'React.js'},
+'Git':{film:'Source code is on GitHub'},'GitHub':{film:'Source code is on GitHub'},
+'Firebase':{film:'Hosting and deployment'}};
+const id=x=>document.getElementById(x),cv=id('deep'),map=id('map'),kit=id('kit'),log=id('log'),name=id('log-name'),note=id('log-note');
+const chips=[...kit.querySelectorAll('.sk')].map(b=>({b,n:b.textContent,use:USED[b.textContent]||{},g:b.closest('.grp')})),rows=[...log.querySelectorAll('li')].map(r=>({r,k:r.dataset.p,b:r.querySelector('button'),n:r.querySelector('b').textContent,s:r.querySelector('small'),d:r.querySelector('small').textContent}));
+const narrow=matchMedia('(max-width:980px)');let pinned=chips[0],shown=null,links=[],born=0;
+const show=o=>{if(o===shown)return;shown=o;const skill=!!o.use;links=[];map.classList.toggle('pick',!skill);log.classList.toggle('few',skill);
+  for(const c of chips){const on=skill?c===o:!!c.use[o.k];c.b.classList.toggle('lit',on);if(!skill&&on)links.push([c,o])}
+  for(const r of rows){const on=skill?!!o.use[r.k]:r===o;r.r.classList.toggle('lit',on);r.s.textContent=skill&&on?o.use[r.k]:r.d;if(skill&&on)links.push([o,r])}
+  const n=links.length;name.textContent=o.n;note.textContent=skill?n?`Used in ${n} project${n>1?'s':''}`:`Part of my ${o.g.querySelector('.lab').textContent.replace(/^[FBLT]/,m=>m.toLowerCase())} toolkit`:`Built with ${n} of these skills`;
+  born=clock;const s=scenes.find(s=>s.cv===cv);if(s&&!loop)paint(s,0)};
+/* on small screens the panel opens right under the group that was tapped */
+const dock=()=>{const home=narrow.matches&&pinned.use?pinned.g:narrow.matches&&log.parentNode!==map?log.parentNode:map;if(log.parentNode!==home)home.append(log)};
+const pin=o=>{const y=o.b.getBoundingClientRect().top;pinned=o;for(const c of [...chips,...rows])c.b.setAttribute('aria-pressed',c===o);show(o);dock();const d=o.b.getBoundingClientRect().top-y;if(narrow.matches&&Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})};
+for(const o of [...chips,...rows]){o.b.onclick=()=>pin(o);o.b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!narrow.matches)show(o)})}
+for(const el of [kit,log])el.addEventListener('pointerleave',()=>show(pinned));narrow.addEventListener('change',dock);
+pinned.b.setAttribute('aria-pressed',true);show(pinned);dock();
+scene(cv,(c,w,h,t,dt,s)=>{rays(c,w,h*.9,t,'255 255 255');bubbles(s,c,w,h,dt,w<700?8:14,'rgb(255 255 255/.7)');if(narrow.matches)return;
+  const o=cv.getBoundingClientRect(),edge=kit.getBoundingClientRect().right-o.left,px=log.getBoundingClientRect().left-o.left,grow=dt?ease((t-born)/.7):1;
+  links.forEach(([a,r],i)=>{const A=a.b.getBoundingClientRect(),B=r.r.getBoundingClientRect(),x0=A.right-o.left-6,y0=(A.top+A.bottom)/2-o.top,y1=(B.top+B.bottom)/2-o.top,flat=max(0,edge-x0),span=px-edge,len=flat+span;
+    const at=d=>{if(d<flat)return[x0+d,y0];const u=min(1,(d-flat)/span);return[edge+span*u,y0+(y1-y0)*ease(u)+sin(u*PI)*sin(u*9-t*2.2+i*1.3)*5]};
+    c.beginPath();c.moveTo(x0,y0);for(let d=0;d<len*grow;d+=5)c.lineTo(...at(d));c.lineTo(...at(len*grow));c.strokeStyle='#0b2f4a';c.lineWidth=2.5;c.lineCap=c.lineJoin='round';c.stroke();
+    if(grow<1)return;for(let k=0;k<2;k++){const f=((t*.32+k*.5+i*.17)%1),[x,y]=at(len*(shown.use?f:1-f));c.beginPath();c.arc(x,y,5.5,0,TAU);c.fillStyle='#f2c230';c.fill();c.lineWidth=2;c.stroke()}})})}
+
+/* 5. contact: the last ride, into the sun */
+scene(document.getElementById('last'),(c,w,h,t,dt,s)=>{const L=max(320,w*.34),r=min(h*.54,w*.3);for(let i=3;i--;){c.fillStyle=`rgb(255 243 196/${i?.28:.95})`;c.beginPath();c.arc(w*.68,h*.6,r*(.62+i*.2+(i?sin(t*.8+i)*.02:0)),0,TAU);c.fill()}
+  for(let i=0;i<4;i++){const x=((t*16+i*w*.31)%(w+80))-40,y=h*(.14+.07*sin(i*2.4))+sin(t+i)*5,f=sin(t*5+i*2)*5;c.strokeStyle='#0b2f4a';c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(x-12,y-f);c.quadraticCurveTo(x-5,y-5,x,y);c.quadraticCurveTo(x+5,y-5,x+12,y-f);c.stroke()}
+  const M={y:h*.68,a:h*.07,len:L,v:-.9,c:'#0e8f95',foam:'rgb(255 255 255/.8)'};sea(c,w,h,t,{y:h*.58,a:h*.06,len:L*1.2,v:-.5,o:1,c:'#5cc0b4'});sea(c,w,h,t,M);
+  const z=lim(w*.12,84,150),T=9,q=calm?.55:(t%T)/T,x=-z+(w+z*2)*q,j=lim((q-.38)/.27,0,1),air=j>0&&j<1,y=M.y+swell(x,t,M)-sin(j*PI)*h*.4+4,sl=Math.atan2(swell(x+14,t,M)-swell(x-14,t,M),28);
+  s.p=s.p||[];if(dt&&!air)splash(s,3,x-z*.45,y,1,1);if(dt&&s.air&&!air)splash(s,40,x,y,.3,1.6);s.air=air;spray(s,c,dt,'#fff');ski(c,x,y,z,air?sl*(1-sin(j*PI))-(calm?.25:TAU*ease(j)):sl,1,air?1:.2);
+  sea(c,w,h,t,{y:h*.86,a:h*.05,len:L*.8,v:-1.3,o:2,c:'#0b2f4a'})});
+
+const still=document.getElementById('still');if(calm)still.hidden=true;still.onclick=()=>{paused=!paused;document.documentElement.classList.toggle('still',paused);still.textContent=paused?'Resume motion':'Pause motion';dispatchEvent(new Event('still'));wake()};
+}
+</script>
+<script type="module">
+/* Live ocean. Waves stand still in this frame; the rider runs along -x over them. z runs along the crests. */
+import * as T from 'three';
+const $=i=>document.getElementById(i),hero=$('hero'),canvas=$('sea');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:700px)').matches;
+const {sin,cos,PI,min,max,abs,exp,floor,random,sqrt}=Math;
+const clamp=(x,a,b)=>min(b,max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const H0=13,L=12.5*H0,NU=128,NP=64,SUN=new T.Vector3(-.86,.42,-.16).normalize();
+
+/* --- wave profile: five poses, 19 points each, baked to a table shared by shader and physics --- */
+const POSES=[
+[-6.25,0,-3.7,.04,-2.6,.2,-1.5,.58,-.8,.86,-.35,.97,-.2,.99,-.09,.985,0,.965,.05,.93,.1,.88,.17,.79,.28,.63,.46,.41,.76,.19,1.2,.04,1.95,-.02,3.1,0,6.25,0],
+[-6.25,0,-3.7,.04,-2.4,.2,-1.35,.6,-.68,.89,-.22,1,0,1.01,.2,.96,.38,.84,.27,.86,.1,.85,0,.76,-.02,.58,.1,.33,.4,.1,.9,-.03,1.75,-.02,3.1,0,6.25,0],
+[-6.25,0,-3.7,.04,-2.3,.19,-1.3,.57,-.66,.86,-.16,.99,.26,.96,.72,.7,1,.05,.88,.26,.62,.62,.22,.82,-.12,.68,-.16,.37,.08,.08,.5,-.04,1.4,-.02,3.1,0,6.25,0],
+[-6.25,0,-3.7,.03,-2.3,.15,-1.35,.4,-.75,.6,-.2,.69,.3,.62,.76,.42,1.08,.08,.98,.1,.82,.14,.55,.16,.3,.12,.34,.03,.55,-.04,.95,-.05,1.6,-.02,3.1,0,6.25,0],
+[-6.25,0,-3.7,.02,-2.3,.07,-1.35,.15,-.75,.21,-.2,.24,.3,.22,.76,.15,1.1,.02,1.02,.03,.9,.04,.7,.04,.5,.02,.55,-.02,.75,-.05,1.05,-.05,1.65,-.02,3.1,0,6.25,0]];
+const cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+const tab=new Float32Array(NU*NP*4);
+for(let j=0;j<NP;j++){const p=j/(NP-1)*4,pi=min(3,floor(p)),pt=p-pi,P=i=>POSES[clamp(i,0,4)];
+  const pts=[...Array(38)].map((_,n)=>cr(P(pi-1)[n],P(pi)[n],P(pi+1)[n],P(pi+2)[n],pt));let arc=0,lx,ly;
+  for(let i=0;i<NU;i++){const u=i/(NU-1)*18,k=min(17,floor(u)),t=u-k,g=(m,c)=>pts[clamp(m,0,18)*2+c];
+    const x=cr(g(k-1,0),g(k,0),g(k+1,0),g(k+2,0),t),y=cr(g(k-1,1),g(k,1),g(k+1,1),g(k+2,1),t);
+    if(i)arc+=Math.hypot(x-lx,y-ly);lx=x;ly=y;tab.set([x,y,arc,0],(j*NU+i)*4)}
+  for(let i=0;i<NU;i++)tab[(j*NU+i)*4+2]*=14/arc}
+const tabTex=new T.DataTexture(tab,NU,NP,T.RGBAFormat,T.FloatType);tabTex.needsUpdate=true;
+const prof=(iu,pose,o)=>{iu=clamp(iu,0,NU-1.001);const p=clamp(pose,0,4)/4*(NP-1.001),j=floor(p),q=p-j,i=floor(iu),r=iu-i,a=(j*NU+i)*4,b=a+NU*4;
+  for(let c=0;c<2;c++)o[c]=mix(mix(tab[a+c],tab[a+4+c],r),mix(tab[b+c],tab[b+4+c],r),q);return o};
+
+/* --- waves: state on the CPU, same maths in GLSL --- */
+const waves=new Map(),R={x:0,z:0,k:1,h:1.57};
+let time=0,ground=1024;
+const RIDES=[
+ {run:.95,wv:.3,bt:3.4,plan:[[.35,.3]],up:1.45,size:1,pop:1,thr:.75,trick:['y',2*PI],cap:4,sh:0,cam:0,low:1},
+ {run:1.5,wv:.8,bt:2.7,up:1.3,size:1,pop:1.1,thr:.8,trick:['x',-2*PI],cap:.75,sh:.3,cam:1.2,low:0},
+ {run:.9,wv:.35,bt:2.2,plan:[[.4,.5],[.45,.1]],up:1.3,size:1.08,pop:.95,thr:.95,trick:['y',-2*PI],cap:4,sh:0,cam:1.8,low:1},
+ {run:1.35,wv:.5,bt:3.6,up:1.57,size:1.16,pop:1.25,thr:1,trick:['w',1.25],cap:.8,sh:.35,cam:3.4,low:0},
+ {run:1,wv:.5,bt:3,plan:[[.5,.35]],up:1.15,size:.95,pop:1.05,thr:.75,trick:['z',2*PI],cap:.7,sh:.5,cam:-1,low:.5},
+ {run:1.05,wv:.6,bt:2.4,plan:[[.35,1.2],[.4,.2]],up:1.45,size:1.1,pop:1.2,thr:.85,trick:['y',4*PI],cap:4,sh:.1,cam:.6,low:1},
+ {run:1.4,wv:.8,bt:3.3,up:1.05,size:.8,pop:.85,thr:.7,trick:['w',-.8],cap:.6,sh:.2,cam:-1,low:0},
+ {run:1.1,wv:.6,bt:2.6,plan:[[.4,.4],[.4,2.4]],up:1.8,size:1.04,pop:1,thr:.8,trick:['y',2*PI],cap:3,sh:.15,cam:1,low:.6}];
+let deck=[],recent=[];
+const nextRide=()=>{if(!deck.length){deck=RIDES.map((_,i)=>i).sort(()=>random()-.5)}let i=deck.findIndex(n=>!recent.includes(n));if(i<0)i=0;const n=deck.splice(i,1)[0];recent=[n,...recent].slice(0,3);return n};
+const wave=k=>{let w=waves.get(k);if(!w){const n=k===1?(recent=[0],0):nextRide(),r=RIDES[n],m=k%2?1:-1;
+  w={k,r,m,phi:random()*6.28,side:-m,zB:null,hf:.36,brk:0,sz:r.size*(k===1?1:mix(.94,1.06,random())),jig:mix(.85,1.15,random())};waves.set(k,w)}return w};
+const crest=(w,za)=>1+.13*sin(.018408*za+2.3*w.phi)+.07*sin(.036816*za+w.phi)+.045*sin(.085903*za-1.3*w.phi);
+const rel={v:0};
+const height=(w,z)=>{const zr=z-R.z,s=(z-w.zB)*w.side;return H0*w.sz*w.hf*crest(w,z)*(1-w.r.sh*ss(15,210,-s))*(1-.5*ss(400,1500,abs(zr)))};
+const poseAt=(w,z)=>{const a=((z-w.zB)*w.side)*1.5+2.6*sin(.036816*z+.5*time)+1.4*sin(.085903*z-.8*time);
+  return min(w.r.cap,(.4*ss(-70,5,a)+.6*ss(2,34,a)+ss(22,60,a)+ss(56,96,a)+ss(84,128,a)))*w.brk};
+const SW=2*PI/12.5;
+const swell=(x,z)=>.42*sin(SW*x*3+.018408*z+.9*time)+.3*sin(SW*x*5-.036816*z+1.3*time)+.15*sin(SW*x*9+.110447*z+1.9*time)+.34*sin(.042951*z-.7*time);
+const q=[0,0];
+const surf=(k,iu,z,o)=>{const w=wave(k);prof(iu,poseAt(w,z),q);o.x=-k*L+q[0]*H0;o.z=z;o.y=q[1]*height(w,z)+swell(q[0],z)*mix(1,.25,ss(.1,.5,q[1]));return o};
+/* highest water at a world x, z; also gives its profile column */
+const vA=new T.Vector3,vB=new T.Vector3;
+const column=(x,z,out={})=>{const k=Math.round(-x/L),w=wave(k),lx=(x+k*L)/H0,p=poseAt(w,z);let y=-99,iu=0,px=0,py=0;
+  for(let i=0;i<NU;i++){prof(i,p,q);if(i&&(px-lx)*(q[0]-lx)<=0&&px!==q[0]){const f=(lx-px)/(q[0]-px),yy=mix(py,q[1],f);if(yy>y){y=yy;iu=i-1+f}}px=q[0];py=q[1]}
+  if(y<-9)y=0;out.y=y*height(w,z)+swell(lx,z)*mix(1,.25,ss(.1,.5,y));out.k=k;out.iu=iu;return out};
+const tune=()=>{for(const [k,w] of waves){if(k<R.k-3){waves.delete(k);continue}}
+  for(let k=R.k-2;k<R.k+9;k++){const w=wave(k),d=R.x+k*L;w.hf=d>0?.36+.64*(1-ss(45,215,d)):1-.55*ss(20,135,-d);w.brk=d>0?1-ss(80,210,d):1;
+    if(d>8||w.zB===null){const vz=R.vz||0,t=max(0,d)/32,goal=R.z+vz*min(t,3)+w.side*(w.r.cap>2?9:16);w.zB=w.zB===null||w.brk<.02?goal:mix(w.zB,goal,.02)}}};
+
+/* --- tileable noise: rg slope, b height, a foam cells --- */
+const noiseTex=(()=>{const N=512,h=new Float32Array(N*N),rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(7);let amp=1;
+  for(let c=4;c<=128;c*=2){const g=Float32Array.from({length:c*c},rnd);for(let y=0;y<N;y++){const fy=y/N*c,iy=floor(fy),ty=ss(0,1,fy-iy),r0=iy*c,r1=(iy+1)%c*c;for(let x=0;x<N;x++){const fx=x/N*c,ix=floor(fx),tx=ss(0,1,fx-ix),i2=(ix+1)%c;h[y*N+x]+=amp*mix(mix(g[r0+ix],g[r0+i2],tx),mix(g[r1+ix],g[r1+i2],tx),ty)}}amp*=.53}
+  let lo=9,hi=-9;for(const v of h){lo=min(lo,v);hi=max(hi,v)}for(let i=0;i<h.length;i++)h[i]=(h[i]-lo)/(hi-lo);
+  const cells=c=>{const p=Float32Array.from({length:c*c*2},rnd);return(x,y)=>{x*=c;y*=c;const ix=floor(x),iy=floor(y);let a=9,b=9;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const n=(((iy+j)%c+c)%c*c+((ix+i)%c+c)%c)*2,dx=ix+i+p[n]-x,dy=iy+j+p[n+1]-y,d=dx*dx+dy*dy;if(d<a){b=a;a=d}else if(d<b)b=d}return 1-min(1,(sqrt(b)-sqrt(a))*1.9)}},A=cells(14),B=cells(31);
+  const d=new Uint8Array(N*N*4);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,X=h[y*N+(x+1)%N]-h[y*N+(x+N-1)%N],Y=h[((y+1)%N)*N+x]-h[((y+N-1)%N)*N+x],w=(h[i]-.5)*.09;
+    d[i*4]=clamp(128+X*1500,0,255);d[i*4+1]=clamp(128+Y*1500,0,255);d[i*4+2]=h[i]*255;d[i*4+3]=(.62*A(x/N+w,y/N-w)+.38*B(x/N-w,y/N+w))*255}
+  const t=new T.DataTexture(d,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t})();
+
+const G={uTab:{value:tabTex},uN:{value:noiseTex},uT:{value:0},uO:{value:new T.Vector3},uSun:{value:SUN},uShadow:{value:new T.Vector4},uPx:{value:900}};
+const SKY=`uniform sampler2D uN;uniform vec3 uSun;uniform float uT;
+vec3 skyBase(vec3 d){float e=max(d.y,0.);vec3 c=mix(vec3(.50,.72,.83),vec3(.10,.36,.68),smoothstep(0.,.34,e));c=mix(c,vec3(.02,.125,.36),smoothstep(.25,.95,e));
+ float s=max(dot(d,uSun),0.);return c+vec3(1.,.82,.55)*(pow(s,40.)*.35+pow(s,6.)*.16);}
+vec3 finish(vec3 c){c=mix(c,.72+.28*(1.-exp(-(c-.72)/.28)),step(.72,c));c=mix(12.92*c,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));return mix(c,c*c*(3.-2.*c),.22);}`;
+const WAVE=`uniform highp sampler2D uTab;uniform vec3 uO;uniform vec4 uW,uB;uniform float uK;
+/* uW: height, phase, side, cap | uB: break z (relative), amount, shoulder, wave x (relative) */
+vec3 prof(int i,float pose){float p=clamp(pose,0.,4.)/4.*${(NP-1.001).toFixed(3)};int j=int(p);return mix(texelFetch(uTab,ivec2(i,j),0),texelFetch(uTab,ivec2(i,j+1),0),fract(p)).xyz;}
+float poseAt(float zr){float z=zr+uO.z,a=(zr-uB.x)*uW.z*1.5+2.6*sin(.036816*z+.5*uT)+1.4*sin(.085903*z-.8*uT);
+ return min(uW.w,.4*smoothstep(-70.,5.,a)+.6*smoothstep(2.,34.,a)+smoothstep(22.,60.,a)+smoothstep(56.,96.,a)+smoothstep(84.,128.,a))*uB.y;}
+float hAt(float zr){float z=zr+uO.z;return uW.x*(1.+.13*sin(.018408*z+2.3*uW.y)+.07*sin(.036816*z+uW.y)+.045*sin(.085903*z-1.3*uW.y))*(1.-uB.z*smoothstep(15.,210.,-(zr-uB.x)*uW.z))*(1.-.5*smoothstep(400.,1500.,abs(zr)));}
+float swell(float x,float zr){float z=zr+uO.z,s=${SW.toFixed(6)};return .42*sin(s*x*3.+.018408*z+.9*uT)+.3*sin(s*x*5.-.036816*z+1.3*uT)+.15*sin(s*x*9.+.110447*z+1.9*uT)+.34*sin(.042951*z-.7*uT);}
+vec3 surf(int i,float zr,out vec3 pr,out float pose){pose=poseAt(zr);pr=prof(i,pose);return vec3(uB.w+pr.x*13.,pr.y*hAt(zr)+swell(pr.x,zr)*mix(1.,.25,smoothstep(.1,.5,pr.y)),zr);}`;
+
+const waterMat=()=>new T.ShaderMaterial({side:T.DoubleSide,uniforms:{...G,uW:{value:new T.Vector4},uB:{value:new T.Vector4},uK:{value:0}},
+vertexShader:`uniform float uT;${WAVE}
+varying vec3 vW,vN,vTu;varying vec4 vD;
+void main(){int i=int(position.x+.5);float z=position.z;vec3 pr,q;float ps,pp;vec3 p=surf(i,z,pr,ps);
+ vec3 a=surf(max(i-1,0),z,q,pp),b=surf(min(i+1,${NU-1}),z,q,pp),c=surf(i,z+.6,q,pp),e=surf(i,z-.6,q,pp);
+ vTu=normalize(b-a);vN=normalize(cross(c-e,vTu));vW=p;vD=vec4(position.x/${NU-1}.*18.,ps,pr.z,pr.y);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+fragmentShader:`${SKY}uniform vec3 uO;uniform vec4 uShadow;varying vec3 vW,vN,vTu;varying vec4 vD;
+void main(){vec3 V=normalize(cameraPosition-vW);float dist=distance(cameraPosition,vW);vec3 N=normalize(vN);float back=step(dot(N,V),0.);N=mix(N,-N,back);
+ float iu=vD.x,ps=vD.y,h=vD.w,z=(vW.z+uO.z)/1024.,p=vD.z/14.;
+ float front=smoothstep(7.4,8.6,iu),face=front*smoothstep(.05,.34,h);
+ vec4 n1=texture2D(uN,vec2(z*36.+uT*.006,p*6.-uT*.01)),n2=texture2D(uN,vec2(z*150.-uT*.02,p*27.+uT*.03)),n3=texture2D(uN,vec2(z*96.,p*4.+uT*.05)),n4=texture2D(uN,vec2(z*340.,p*22.+uT*.12));
+ vec2 fl=(n1.xy-.502)*1.0+(n2.xy-.502)*1.1*(1.-smoothstep(60.,420.,dist));
+ vec2 st=((n3.xy-.502)*vec2(1.5,.4)+(n4.xy-.502)*vec2(.9,.3))*(1.-.85*smoothstep(14.,120.,dist));
+ vec2 sl=mix(fl,st,face)*mix(1.,.45,smoothstep(100.,700.,dist));
+ vec3 Tz=vec3(0.,0.,1.);N=normalize(N-Tz*sl.x-normalize(vTu)*sl.y);
+ float nv=max(dot(N,V),0.),thr=pow(max(dot(-V,normalize(uSun-vec3(0.,.25,0.))),0.),2.);
+ vec3 c=mix(vec3(.0022,.028,.066),vec3(.004,.088,.135),smoothstep(-.02,.2,h));
+ float up=mix(.35,1.,front);
+ c=mix(c,vec3(.008,.27,.27),smoothstep(.12,.62,h)*up);
+ c=mix(c,vec3(.05,.52,.42),smoothstep(.45,1.,h)*up*(.35+.65*thr));
+ c*=.72+.5*n3.b*face+.28*(1.-face);
+ c+=vec3(.03,.34,.27)*thr*smoothstep(.55,1.,h)*front*(.4+n3.b);
+ vec3 Rf=reflect(-V,N);Rf.y=abs(Rf.y);float fr=min(.02+.98*pow(1.-nv,5.),.62);
+ vec3 rc=skyBase(normalize(Rf+vec3(0.,.06,0.)));float tube=smoothstep(1.2,2.,ps)*smoothstep(8.5,10.,iu)*(1.-smoothstep(14.,15.,iu));rc=mix(rc,vec3(.01,.2,.2),tube);
+ c=mix(c,rc,fr*mix(1.,.6,face));
+ float g=max(dot(reflect(-V,N),uSun),0.);c+=vec3(1.,.86,.64)*mix(pow(g,220.)*2.2*(1.-.5*smoothstep(60.,300.,dist)),pow(g,90.)*.6,face)*(1.-tube);
+ /* foam */
+ float ww=smoothstep(2.3,3.4,ps),bar=smoothstep(1.3,2.,ps);
+ float f=exp(-pow((iu-7.6)/1.3,2.))*smoothstep(.3,.95,ps)*.8;
+ f=max(f,bar*.42*smoothstep(4.6,6.,iu)*(1.-smoothstep(8.,9.3,iu)));
+ f=max(f,exp(-pow((iu-14.4)/1.1,2.))*bar*.85);
+ f=max(f,smoothstep(2.,2.9,ps)*smoothstep(8.6,9.6,iu)*(1.-smoothstep(12.6,14.,iu))*.8);
+ f=max(f,ww*smoothstep(2.6,5.,iu)*(1.-smoothstep(15.6,17.6,iu))*1.1);
+ f=max(f,smoothstep(.5,2.,ps)*(1.-front)*smoothstep(1.,6.5,iu)*.4);
+ f=max(f,face*.2+(1.-front)*.12*smoothstep(3.,7.,iu));f=max(f,(1.-face)*.3*smoothstep(.55,.8,n1.b));
+ vec4 a1=texture2D(uN,vec2(z*70.+uT*.004,p*12.)),a2=texture2D(uN,vec2(z*210.,p*mix(36.,16.,face)+uT*.03));
+ float cell=(a1.a*.55+a2.a*.45)*(.72+.5*n1.b),m=smoothstep(1.-f,1.-f+.3,cell)*step(.02,f);
+ m=mix(m,f*(.62+.5*n1.b),smoothstep(20.,150.,dist)*.85);
+ float lit=clamp(.45+.55*dot(N,uSun)+.35*thr*smoothstep(.3,1.,h),0.,1.);
+ c=mix(c,mix(vec3(.36,.56,.66),vec3(1.02,.96,.87),lit)*(.72+.28*a2.b+.1),m*.94);
+ float sd=length((vW-uShadow.xyz)*vec3(1.,.6,1.));c*=1.-.6*uShadow.w*exp(-sd*sd*.42);
+ vec3 hz=skyBase(normalize(vec3(-V.x,.02,-V.z)))*.94;c=mix(c,hz,1.-exp(-max(dist-90.,0.)/640.));
+ gl_FragColor=vec4(finish(c),1.);}`});
+const grid=(nz,far)=>{const g=new T.BufferGeometry,P=new Float32Array((nz+1)*NU*3),I=[];
+  for(let j=0;j<=nz;j++){const s=j/nz*2-1,z=far*(.1*s+.9*s*abs(s)*abs(s));for(let i=0;i<NU;i++){P.set([i,0,z],(j*NU+i)*3);if(j<nz&&i<NU-1){const a=j*NU+i;I.push(a,a+1,a+NU,a+1,a+NU+1,a+NU)}}}
+  g.setAttribute('position',new T.BufferAttribute(P,3));g.setIndex(I);return g};
+
+let renderer;
+try{renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}catch(e){throw e}
+renderer.setClearColor(0x0b2f4a);renderer.autoClear=true;
+const scene=new T.Scene,cam=new T.PerspectiveCamera(57,1,.3,4000);
+const near=grid(small?170:260,1500),farG=grid(90,1500),WN=11,sheets=[];
+for(let i=0;i<WN;i++){const m=new T.Mesh(i<4?near:farG,waterMat());m.frustumCulled=false;m.renderOrder=1;scene.add(m);sheets.push(m)}
+
+const sky=new T.Mesh(new T.SphereGeometry(3000,48,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:G,
+vertexShader:`varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,
+fragmentShader:`${SKY}varying vec3 vD;
+float fb(vec2 p){return texture2D(uN,p).b*.55+texture2D(uN,p*3.).b*.3+texture2D(uN,p*9.).b*.15;}
+void main(){vec3 d=normalize(vD);float az=atan(d.z,-d.x)/6.28318,e=d.y;vec3 c=skyBase(d);float s=max(dot(d,uSun),0.);
+ vec2 q=vec2(az*3.+uT*.0004,e*1.7);
+ float ci=smoothstep(.5,.85,fb(vec2(az*2.+e*.6+uT*.0006,e*5.)))*smoothstep(.12,.3,e)*(1.-smoothstep(.6,.95,e));c=mix(c,vec3(.86,.92,.97),ci*.42);
+ float top=.03+.2*texture2D(uN,vec2(az*2.,.37)).b,cu=fb(q+vec2(0.,.2)),k=smoothstep(.0,.13,cu-.40-smoothstep(top*.3,top+.1,e)*.36);
+ float sh=fb(q+vec2(.01,.2+.03));vec3 cc=mix(vec3(.55,.66,.76),vec3(1.05,.97,.88),smoothstep(-.09,.09,cu-sh+(e-.05)*.5));cc+=vec3(1.,.7,.4)*pow(s,8.)*.25;c=mix(c,cc,k*.92*smoothstep(-.01,.03,e));
+ /* headlands either side */
+ float A=abs(az),env=smoothstep(.055,.17,A)*(1.-smoothstep(.27,.36,A));
+ float r=env*(.028+.13*pow(texture2D(uN,vec2(az*2.+.13,.81)).b,1.6)+.02*texture2D(uN,vec2(az*14.,.2)).b),r2=smoothstep(.02,.09,A)*(1.-smoothstep(.2,.3,A))*(.012+.045*texture2D(uN,vec2(az*4.+.5,.55)).b);
+ vec3 hz=vec3(.50,.70,.80);c=mix(c,mix(vec3(.16,.33,.42),hz,.5),smoothstep(.0015,-.0015,e-r2));
+ float tx=fb(vec2(az*22.,e*9.+az*4.));vec3 gr=mix(vec3(.018,.075,.06),vec3(.13,.24,.10),smoothstep(.35,.7,tx));c=mix(c,mix(gr,hz,.3+.35*smoothstep(.05,0.,e)),smoothstep(.0015,-.0015,e-r));
+ float sd=dot(d,uSun);c+=vec3(1.,.9,.7)*(smoothstep(.99955,.9998,sd)*3.+pow(s,1400.)*1.5+pow(s,260.)*.5);
+ c=mix(c,hz*.95,smoothstep(0.,-.02,e));gl_FragColor=vec4(finish(c),1.);}`}));
+sky.frustumCulled=false;sky.renderOrder=2;scene.add(sky);
+
+scene.add(new T.HemisphereLight(0xa9d2f5,0x1a6a78,2.1));
+const sunL=new T.DirectionalLight(0xffe2b8,3.4);sunL.position.copy(SUN);scene.add(sunL);
+const fill=new T.DirectionalLight(0xffeeda,2.1);fill.position.set(5,4,3);scene.add(fill);
+{const s=new T.Scene,m=sky.clone();s.add(m);const pg=new T.PMREMGenerator(renderer);scene.environment=pg.fromScene(s,0,.1,4000).texture;scene.environmentIntensity=.5}
+
+/* --- jet ski: smooth lofts with painted vertices --- */
+const WHITE=0xf4f6f5,YEL=0xffb60f,BLK=0x14181c,GREY=0x59636b;
+const loft=(rings,paint,n=32)=>{const P=[],C=[],I=[],col=new T.Color;rings.forEach((r,j)=>{const m=r.p.length;for(let i=0;i<n;i++){const f=i/n*m,k=floor(f),t=f-k,g=(a,c)=>r.p[(a+m)%m][c];const x=cr(g(k-1,0),g(k,0),g(k+1,0),g(k+2,0),t),y=cr(g(k-1,1),g(k,1),g(k+1,1),g(k+2,1),t);P.push(x,y,r.z);col.set(paint(x,y,r.z)).toArray(C,C.length)}
+    if(j)for(let i=0;i<n;i++){const a=(j-1)*n+i,b=(j-1)*n+(i+1)%n;I.push(a,a+n,b,b,a+n,b+n)}});
+  for(const j of [0,rings.length-1]){const r=rings[j],c=P.length/3;P.push(0,r.p.reduce((s,q)=>s+q[1],0)/r.p.length,r.z);col.set(paint(0,0,r.z)).toArray(C,C.length);for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n;j?I.push(a,c,b):I.push(b,c,a)}}
+  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();return g};
+const lerpTab=(t,z)=>{let i=0;while(i<t.length-2&&t[i+1][0]<z)i++;const a=t[i],b=t[i+1],f=ss(0,1,clamp((z-a[0])/(b[0]-a[0]),0,1));return a.map((v,n)=>mix(v,b[n],f))};
+const rings=(z0,z1,n,fn)=>[...Array(n+1)].map((_,i)=>{const z=mix(z0,z1,i/n);return{z,p:fn(z)}});
+const M=(rough,o={})=>new T.MeshStandardMaterial({vertexColors:true,roughness:rough,metalness:0,side:T.DoubleSide,...o}),paintM=M(.28),matte=M(.8);
+const solid=(c,r=.6)=>new T.MeshStandardMaterial({color:c,roughness:r});
+const craft=new T.Group,ski=new T.Group;craft.add(ski);scene.add(craft);craft.traverse(o=>o.renderOrder=0);
+const hullT=[[-1.55,.5,.2,.3],[-.8,.58,.3,.32],[.3,.57,.32,.36],[1.0,.42,.26,.46],[1.5,.18,.08,.58],[1.72,.03,-.18,.62]];
+ski.add(new T.Mesh(loft(rings(-1.55,1.72,40,z=>{const[,w,d,g]=lerpTab(hullT,z);return[[0,-d],[w*.6,-d*.62],[w*.97,-.02+g*.25],[w,g*.72],[w*.82,g],[0,g+.03],[-w*.82,g],[-w,g*.72],[-w*.97,-.02+g*.25],[-w*.6,-d*.62]]}),(x,y,z)=>y<.03?BLK:(y<.27+.05*z&&z<1.35?YEL:WHITE),60),paintM));
+const hoodT=[[-.1,.2,.5],[.15,.3,.82],[.45,.32,.84],[.95,.27,.68],[1.4,.13,.6],[1.6,.03,.58]];
+ski.add(new T.Mesh(loft(rings(-.1,1.6,26,z=>{const[,w,h]=lerpTab(hoodT,z);return[[0,.3],[w,.33],[w*.98,mix(.3,h,.6)],[w*.55,h*.98],[0,h],[-w*.55,h*.98],[-w*.98,mix(.3,h,.6)],[-w,.33]]}),(x,y,z)=>abs(x)<.1&&z>.55?YEL:(abs(x)>.19&&z<.8&&z>.2?BLK:WHITE),48),paintM));
+const seatT=[[-1.42,.18,.52],[-1.1,.21,.66],[-.6,.2,.62],[-.1,.17,.7],[.2,.14,.74]];
+ski.add(new T.Mesh(loft(rings(-1.42,.2,22,z=>{const[,w,h]=lerpTab(seatT,z);return[[0,.25],[w*1.35,.27],[w*1.1,h*.72],[w*.78,h*.97],[0,h],[-w*.78,h*.97],[-w*1.1,h*.72],[-w*1.35,.27]]}),(x,y)=>y<.42?WHITE:y<.47?YEL:BLK,40),M(.55)));
+const part=(g,m,x,y,z,rx=0,ry=0,rz=0,to=ski)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);to.add(o);return o};
+const bk=solid(BLK),gy=solid(GREY,.4),ye=solid(YEL,.3),wh=solid(WHITE,.3);
+part(new T.BoxGeometry(.24,.2,.16),bk,0,.92,.28,-.4);
+for(const s of [-1,1]){part(new T.CylinderGeometry(.022,.022,.26,10),gy,s*.17,1.03,.26,0,0,PI/2-s*.18);part(new T.CylinderGeometry(.032,.032,.17,12),bk,s*.36,1.0,.23,0,0,PI/2-s*.18);
+  part(new T.SphereGeometry(.1,14,10),wh,s*.4,.78,.66).scale.set(1,.6,1.1);part(new T.BoxGeometry(.24,.03,1.05),bk,s*.4,.345,-.55)}
+part(new T.CylinderGeometry(.11,.13,.22,14),bk,0,.0,-1.6,PI/2);
+part(new T.BoxGeometry(.86,.05,.2),bk,0,.26,-1.62);
+
+/* --- rider: tapered limbs posed with two-bone IK every frame --- */
+const limb=(l,r0,r1,paint)=>{const g=new T.CapsuleGeometry(1,l,8,18,1);const p=g.attributes.position,C=[],c=new T.Color;for(let i=0;i<p.count;i++){let y=p.getY(i),t=y>0?1:0,r=mix(r0,r1,t);const off=y-(t-.5)*l;p.setXYZ(i,p.getX(i)*r,(t-.5)*l+off*r,p.getZ(i)*r)}g.computeVertexNormals();for(let i=0;i<p.count;i++)c.set(paint(p.getX(i),p.getY(i)/l+.5,p.getZ(i))).toArray(C,C.length);g.setAttribute('color',new T.Float32BufferAttribute(C,3));const m=new T.Mesh(g,matte);ski.add(m);return m};
+/* the capsule needs rings along its length to carry paint */
+const SUIT=0x191d22,all=()=>SUIT;
+const torsoG=loft(rings(-.1,.62,24,z=>{const[,w,d]=lerpTab([[-.1,.12,.1],[.04,.18,.14],[.2,.155,.12],[.4,.21,.145],[.53,.2,.12],[.62,.07,.07]],z);return[[0,-d],[w*.8,-d*.75],[w,0],[w*.8,d*.8],[0,d],[-w*.8,d*.8],[-w,0],[-w*.8,-d*.75]]}),(x,y,z)=>(z>.36&&z<.47)||(abs(x)>.13&&z<.36&&z>.1)?YEL:SUIT,36);
+const torso=new T.Mesh(torsoG,matte);ski.add(torso);
+const head=new T.Group;ski.add(head);
+part(new T.SphereGeometry(.145,24,18),wh,0,.02,0,0,0,0,head).scale.set(.94,1.05,1.12);part(new T.SphereGeometry(.149,24,12,0,2*PI,0,.62),ye,0,.024,-.004,0,0,0,head).scale.set(.95,1.05,1.12);
+part(new T.SphereGeometry(.142,20,10,PI*.12,PI*.76,PI*.36,PI*.24),solid(0x0a0d10,.12),0,.03,.024,0,0,0,head);part(new T.BoxGeometry(.2,.07,.13),bk,0,-.095,.075,0,0,0,head);part(new T.CylinderGeometry(.06,.07,.14,12),solid(SUIT),0,-.17,-.01,0,0,0,head);
+const TH=.44,SH=.45,UA=.3,FA=.29,legs=[],arms=[];
+for(const s of [-1,1]){legs.push({s,a:limb(TH,.072,.1,all),b:limb(SH,.05,.07,(x,y)=>SUIT),boot:part(new T.CapsuleGeometry(.058,.17,6,12),bk,0,0,0,PI/2),band:part(new T.CylinderGeometry(.075,.068,.09,16),ye,0,0,0)});
+  arms.push({s,a:limb(UA,.05,.072,all),b:limb(FA,.037,.05,all),hand:part(new T.SphereGeometry(.055,14,10),bk,0,0,0),band:part(new T.CylinderGeometry(.069,.06,.1,16),ye,0,0,0)})}
+const Y=new T.Vector3(0,1,0),d1=new T.Vector3,d2=new T.Vector3,mid=new T.Vector3;
+const bone=(m,a,b)=>{m.position.addVectors(a,b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(Y,d2.subVectors(a,b).normalize())};
+const ik=(a,b,l1,l2,pole)=>{d1.subVectors(b,a);const D=min(d1.length(),l1+l2-.002);d1.normalize();const c=(l1*l1+D*D-l2*l2)/(2*D),h=sqrt(max(0,l1*l1-c*c));d2.copy(pole).addScaledVector(d1,-pole.dot(d1)).normalize();return mid.copy(a).addScaledVector(d1,c).addScaledVector(d2,h).clone()};
+const pose={c:.3,lean:0,look:0,e:0};
+const poseRider=()=>{const c=pose.c,hip=new T.Vector3(-pose.lean*.16,mix(.98,.8,c)+pose.e*.12,-.62+c*.05),pitch=mix(.78,1.02,c)-pose.e*.22;
+  const dir=new T.Vector3(-pose.lean*.3,cos(pitch),sin(pitch)).normalize(),side=new T.Vector3(1,pose.lean*.25,0).normalize(),fw=new T.Vector3().crossVectors(dir,side).normalize();side.crossVectors(fw,dir);
+  torso.position.copy(hip);torso.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(side.clone().negate(),fw.clone(),dir).multiply(new T.Matrix4().makeRotationZ(0)));
+  head.position.copy(hip).addScaledVector(dir,.78).addScaledVector(Y,.03);head.rotation.set(.05+c*.12,-pose.look*.5,pose.lean*.15);
+  for(const g of legs){const h=hip.clone().addScaledVector(side,g.s*.1),f=new T.Vector3(g.s*.38,.47,-.52),k=ik(h,f,TH,SH,new T.Vector3(g.s*.75,.35,1));bone(g.a,h,k);bone(g.b,k,f);g.band.position.lerpVectors(k,f,.2);g.band.quaternion.copy(g.b.quaternion);g.boot.position.set(f.x,.42,f.z+.07)}
+  for(const g of arms){const sH=hip.clone().addScaledVector(dir,.52).addScaledVector(side,g.s*.2),f=new T.Vector3(g.s*.36,1.03,.21),e=ik(sH,f,UA,FA,new T.Vector3(g.s,-.55,-.25));bone(g.a,sH,e);bone(g.b,e,f);g.band.position.lerpVectors(sH,e,.62);g.band.quaternion.copy(g.a.quaternion);g.hand.position.copy(f)}};
+
+/* --- spray --- */
+const PN=small?700:1500,pp=new Float32Array(PN*3),pa=new Float32Array(PN*3),pv=new Float32Array(PN*4);let pi=0;
+const pg=new T.BufferGeometry;pg.setAttribute('position',new T.BufferAttribute(pp,3).setUsage(T.DynamicDrawUsage));pg.setAttribute('aA',new T.BufferAttribute(pa,3).setUsage(T.DynamicDrawUsage));
+const SPR=`uniform sampler2D uN;varying vec3 vA;void main(){vec2 p=gl_PointCoord-.5;float r=length(p);if(r>.5)discard;vec4 t=texture2D(uN,gl_PointCoord*.2+vA.yz);float n=t.b*.75+(1.-t.a)*.3;float a=smoothstep(.5,.0,r)*smoothstep(.42,.95,n+.42*(1.-r*2.));gl_FragColor=vec4(mix(vec3(.72,.86,.92),vec3(1.,.985,.95),.4+.6*(1.-gl_PointCoord.y)),a*vA.x);}`;
+const sprayPts=new T.Points(pg,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:G,vertexShader:`uniform float uPx;attribute vec3 aA;varying vec3 vA;void main(){vA=vec3(aA.y,aA.z,aA.z*1.7);vec4 m=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(aA.x*uPx/-m.z,260.);}`,fragmentShader:SPR}));
+sprayPts.frustumCulled=false;sprayPts.renderOrder=5;scene.add(sprayPts);
+const parts=[...Array(PN)].map(()=>({l:0,m:1,p:new T.Vector3,v:new T.Vector3,s:.5,r:random()}));
+const emit=(p,v,spread,s)=>{const o=parts[pi=(pi+1)%PN];o.p.copy(p);o.v.copy(v).add(vB.set(random()-.5,random()-.35,random()-.5).multiplyScalar(spread));o.m=o.l=mix(.4,1.15,random());o.s=s*mix(.5,1.3,random())};
+const crestG=new T.BufferGeometry;{const n=small?450:1100,a=new Float32Array(n*3),b=new Float32Array(n*3);for(let i=0;i<n;i++){a.set([random(),random(),random()],i*3);b.set([random(),random(),random()],i*3)}crestG.setAttribute('position',new T.BufferAttribute(a,3));crestG.setAttribute('aR',new T.BufferAttribute(b,3))}
+const crestP=[0,1].map(i=>{const m=new T.Points(crestG,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{...sheets[i+1].material.uniforms},vertexShader:`uniform float uT,uPx;${WAVE}attribute vec3 aR;varying vec3 vA;
+void main(){float zr=mix(-130.,130.,fract(position.x-uO.z/260.));float l=fract(uT*mix(.55,1.,aR.x)+position.y);vec3 q;float ps;float ball=step(.45,aR.y);poseAt(zr);ps=poseAt(zr);int i=ball*step(2.,ps)>.5?int(mix(66.,96.,aR.z)):int(mix(46.,60.,aR.z));vec3 p=surf(i,zr,q,ps);
+ float b=ball*smoothstep(2.,2.8,ps);p+=mix(vec3(-7.*l*l-1.5*l,(1.6+2.6*aR.x)*l-1.2*l*l,(aR.y-.5)*2.*l),vec3((3.+5.*aR.x)*l,(4.+7.*aR.y)*l-8.*l*l,(aR.x-.5)*7.*l),b);
+ float on=smoothstep(.45,1.,ps)*(1.-smoothstep(3.6,4.,ps)*.5);vA=vec3(on*sin(3.1416*min(l*1.15,1.))*mix(.34,.55,b),aR.xy);vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=min(mix(1.1,3.4,aR.z*l+b*.3)*uPx/-m.z,150.);}`,fragmentShader:SPR}));m.frustumCulled=false;m.renderOrder=4;scene.add(m);return m});
+
+/* --- wake ribbon, stored on the profile so it always lies on the water --- */
+const WK=90,wk=[],wkP=new Float32Array(WK*5*3),wkA=new Float32Array(WK*5*3),wkG=new T.BufferGeometry;{const I=[];for(let j=0;j<WK-1;j++)for(let i=0;i<4;i++){const a=j*5+i;I.push(a,a+1,a+5,a+1,a+6,a+5)}wkG.setIndex(I)}
+wkG.setAttribute('position',new T.BufferAttribute(wkP,3).setUsage(T.DynamicDrawUsage));wkG.setAttribute('aA',new T.BufferAttribute(wkA,3).setUsage(T.DynamicDrawUsage));
+const wake=new T.Mesh(wkG,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8,uniforms:G,vertexShader:`attribute vec3 aA;varying vec3 vA;void main(){vA=aA;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform sampler2D uN;varying vec3 vA;void main(){float n=texture2D(uN,vec2(vA.y*.09,vA.z*.06)).a*.6+texture2D(uN,vec2(vA.y*.2,vA.z*.17)).a*.4;float e=1.-abs(vA.y),f=vA.x*.8*smoothstep(0.,.35,e)*(.72+.4*smoothstep(.75,.1,e));gl_FragColor=vec4(.95,.985,.98,smoothstep(1.-f,1.4-f*.6,n+.14)*min(.85,f*1.5));}`}));
+wake.frustumCulled=false;wake.renderOrder=3;scene.add(wake);
+
+/* --- ride --- */
+Object.assign(R,{x:-L+118,z:0,k:1,iu:118,h:.9,v:26,air:false,vy:0,vx:0,vz:0,turn:0,t:0,phase:0,pt:0,pi:0,sink:0,sv:0,y:0,q:new T.Quaternion,bq:new T.Quaternion,tr:0,T:1,sp:0,tilt:0,at:0});
+const keys={},ctl={play:false,drag:0,touch:false};
+const p0=new T.Vector3,p1=new T.Vector3,p2=new T.Vector3,tu=new T.Vector3,tz=new T.Vector3,nn=new T.Vector3,ff=new T.Vector3,xx=new T.Vector3,m4=new T.Matrix4,qq=new T.Quaternion,qt=new T.Quaternion,ax=new T.Vector3;
+const basis=(f,u,q)=>{xx.crossVectors(u,f).normalize();ax.crossVectors(f,xx).normalize();return q.setFromRotationMatrix(m4.makeBasis(xx,ax,f))};
+const steer=()=>clamp((keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0)+ctl.drag,-1,1);
+const burst=(n,sp,up)=>{for(let i=0;i<n;i++){const a=random()*6.28;emit(vA.set(R.x+cos(a)*.7,R.y+.1,R.z+sin(a)*.7),vB.set(cos(a)*sp*random()-R.vf*.35,up*random(),sin(a)*sp*random()+R.vz*.5).clone(),2,.75)}};
+R.vf=0;
+const step=dt=>{time+=dt;R.t+=dt;tune();const w=wave(R.k),r=w.r,s=steer();
+  if(!R.air){let goal,rate=2.6,thr=r.thr;
+    if(ctl.play){thr=keys.ArrowUp||keys.w||ctl.touch?1:.55;if(s)R.h-=s*2.5*dt;else R.h+=(1.57-R.h)*.9*dt;R.h=clamp(R.h,.6,2.54);goal=R.h}
+    else{const onFace=R.iu<104;if(onFace){R.pt+=dt;let t=0,pl=r.plan||[],g=r.up;for(const [d,h] of pl){t+=d;if(R.pt<t){g=h;break}}goal=g;rate=5}else{R.pt=0;goal=r.run+r.wv*w.jig*sin(r.bt*w.jig*R.t)}if(w.m<0)goal=PI-goal}
+    const old=R.h;R.h+=(goal-R.h)*(1-exp(-rate*dt));R.turn+=((ctl.play?-s*2.2:(R.h-old)/dt)-R.turn)*(1-exp(-8*dt));
+    R.v+=((22.5+10*thr)-R.v)*(1-exp(-1.8*dt));R.vz=-R.v*cos(R.h);
+    /* step along the profile by arc length */
+    let ds=(R.v*sin(R.h)+7.5)*dt;surf(R.k,R.iu,R.z,p0);surf(R.k,R.iu-.5,R.z,p1);const seg=max(.05,p0.distanceTo(p1)*2),was=p0.y;R.iu-=ds/seg;R.z+=R.vz*dt;
+    if(R.iu<0){R.iu+=NU-1;R.k++;R.pt=0}
+    surf(R.k,R.iu,R.z,p0);surf(R.k,R.iu-1,R.z,p1);if(R.iu<1)p1.set(p0.x-1,p0.y,p0.z);surf(R.k,R.iu,R.z+.8,p2);
+    const climb=clamp((p0.y-was)/dt,0,40);R.climb=mix(R.climb||0,climb,.1);tu.subVectors(p1,p0).normalize();tz.subVectors(p2,p0).normalize();nn.crossVectors(tu,tz).normalize();
+    R.x=p0.x;R.y=p0.y;R.vf=R.v*sin(R.h)+7.5;
+    ff.copy(tu).multiplyScalar(sin(R.h)).addScaledVector(tz,-cos(R.h)).normalize();basis(ff,nn,qt);qt.multiply(qq.setFromAxisAngle(vA.set(1,0,0),-.09)).multiply(qq.setFromAxisAngle(vA.set(0,0,1),clamp(-.3*R.turn,-.6,.6)));R.q.slerp(qt,1-exp(-13*dt));
+    R.sv+=(-150*R.sink-21*R.sv)*dt;R.sink+=R.sv*dt;
+    if(R.iu<66&&R.iu>48){R.air=true;R.at=0;const H=height(wave(R.k),R.z);R.vy=(6.5+4*ss(4,17,R.climb))*(ctl.play?1.05:r.pop)*sqrt(H/H0);R.vf=R.vf*.8;
+      let t=0,x=R.x,y=R.y,vy=R.vy;while(t<4){t+=.05;vy-=18*.05;y+=vy*.05;x-=R.vf*.05;if(t>.3&&y<=column(x,R.z+R.vz*t).y)break}R.T=t;R.tr=0;R.bq.copy(R.q);R.spun=0;if(!calm||ctl.play)burst(70,5,6)}
+  }else{R.at+=dt;R.vy-=18*dt;R.y+=R.vy*dt;R.x-=R.vf*dt;R.z+=R.vz*dt;const f=clamp(R.at/R.T,0,1);R.turn*=exp(-3*dt);
+    ff.set(-sin(R.h),clamp(R.vy*.028,-.4,.4),-cos(R.h)).normalize();basis(ff,Y,qt);R.bq.slerp(qt,1-exp(-3.4*dt));
+    R.q.copy(R.bq);if(ctl.play){R.sp+=(-s*5.2-R.sp)*(1-exp(-8*dt));if(!s){const tgt=Math.round(R.spun/(2*PI))*2*PI;R.spun+=(tgt-R.spun)*(1-exp(-4*dt))}R.spun+=R.sp*dt;R.q.multiply(qq.setFromAxisAngle(Y,R.spun))}
+    else{const[a,g]=r.trick,e=ss(.06,.86,f);if(a==='w'){R.q.multiply(qq.setFromAxisAngle(Y,g*w.m*sin(PI*ss(.05,.92,f)))).multiply(qq.setFromAxisAngle(vA.set(0,0,1),-.5*w.m*sin(PI*f)))}else R.q.multiply(qq.setFromAxisAngle(vA.set(a==='x'?1:0,a==='y'?1:0,a==='z'?1:0),a==='x'?g*e:g*e*w.m))}
+    if(R.at>.25){const c=column(R.x,R.z,{});if(R.y<=c.y){R.air=false;R.k=c.k;R.iu=c.iu;R.y=c.y;R.sv=clamp(R.vy*.24,-4.2,-1);R.sink=0;R.spun=0;R.sp=0;R.v=max(20,R.v*.93);burst(170,8,10);if(R.iu>48&&R.iu<70)R.iu=47;pose.land=1}}
+    else if(R.x<-(R.k+.5)*L)R.k++;
+  }
+  /* rider pose */
+  const cT=R.air?(R.at<.28?1:R.at/R.T>.72?.1:.55):(pose.land>.1?1:.3+.3*ss(100,80,R.iu)),eT=R.air&&R.at/R.T>.72?.8:0,b=1-exp(-13*dt);pose.land=(pose.land||0)*exp(-5*dt);pose.c+=(cT-pose.c)*b;pose.e+=(eT-pose.e)*b;pose.lean+=(clamp(R.turn*.45,-1,1)-pose.lean)*b;pose.look+=(clamp(-R.turn*.5,-1,1)-pose.look)*b;
+  /* spray */
+  if(!R.air){const n=(190+240*min(1,abs(R.turn)))*dt*(small?.6:1);R.em=(R.em||0)+n;while(R.em>1){R.em--;const o=R.turn>.25?1:R.turn<-.25?-1:random()<.5?1:-1;ff.set(0,0,1).applyQuaternion(R.q);xx.set(1,0,0).applyQuaternion(R.q);const bk=mix(-1.5,.3,random());vA.set(R.x,R.y,R.z).addScaledVector(ff,bk).addScaledVector(xx,-o*.5);vB.copy(ff).multiplyScalar(R.v*.35).addScaledVector(xx,-o*(2+3.4*min(1,abs(R.turn)))*random()).add(p1.set(-0,2.2+2.6*random(),0));emit(vA.clone(),vB.clone(),1.8,.5)}}
+  for(const o of parts)if(o.l>0){o.l-=dt;o.v.y-=15*dt;o.v.multiplyScalar(1-.9*dt);o.p.addScaledVector(o.v,dt)}
+  R.wt=(R.wt||0)+dt;if(R.wt>.045){R.wt=0;wk.unshift({k:R.k,iu:R.iu,z:R.z,t:time,on:!R.air,n:(R.wn=(R.wn||0)+R.v*.045),h:R.h});if(wk.length>WK)wk.pop()}
+};
+
+/* --- camera --- */
+const C={yaw:1.57,x:0,y:6,vy:0,z:0,lagz:0,dist:9,low:0,roll:0,cx:.38,cy:.6,init:false};
+let W=1,HH=1,up=false;
+const place=dt=>{const r=wave(R.k).r,k=t=>1-exp(-t*dt),pl=ctl.play;C.yaw+=((1.57+(R.h-1.57)*(pl?1:.62))-C.yaw)*k(pl?2.7:1.7);
+  C.low+=((pl?0:r.low)-C.low)*k(1.2);C.dist+=((up?11:8.6)+max(0,R.v-26)*.12+(pl?.8:r.cam*.7)+(R.air?1.6:0)-C.dist)*k(2);
+  if(!C.init){C.z=R.z;C.yaw=1.57+(R.h-1.57)*.62}C.z+=(R.z+R.vz*.0-C.z)*k(9);
+  const tx=R.x+sin(C.yaw)*C.dist,tzz=C.z+cos(C.yaw)*C.dist,wat=column(tx,tzz,{}).y,want=max(R.y+mix(2.5,1.5,C.low)+(R.air?1.8:min(5,(R.climb||0)*.3)),wat+1.7);
+  if(!C.init){C.y=want;C.init=true}const om=9;C.vy+=(om*om*(want-C.y)-2*om*C.vy)*dt;C.y+=C.vy*dt;C.y=max(C.y,wat+1.35);C.x=tx;C.zc=tzz;
+  C.roll+=(clamp(R.turn*.03,-.07,.07)-C.roll)*k(3);const wantx=pl||up?.5:clamp(.4+(1.57-R.h)*.12,.27,.5);C.cx+=(wantx-C.cx)*k(1.6);C.cy+=((up?.4:R.air?.47:.56)-C.cy)*k(2.2)};
+const LP=new T.Vector3;
+const draw=()=>{const oz=((R.z%1024)+1024)%1024;G.uT.value=time;G.uO.value.set(0,0,oz);
+  const ks=[...Array(WN)].map((_,i)=>R.k-1+i);
+  ks.forEach((k,i)=>{const w=wave(k),u=sheets[i].material.uniforms;u.uW.value.set(H0*w.sz*w.hf,w.phi,w.side,w.r.cap);u.uB.value.set(w.zB-R.z,w.brk,w.r.sh,-k*L-R.x)});
+  cam.position.set(C.x-R.x,C.y,C.zc-R.z);LP.set(0,mix(R.y+.9,C.y-1,.12),0);cam.up.set(0,1,0);cam.lookAt(LP);cam.rotateZ(C.roll);
+  cam.setViewOffset(W,HH,(.5-C.cx)*W,(.5-C.cy)*HH,W,HH);cam.updateMatrixWorld();
+  craft.position.set(0,R.y+.14+(R.air?0:R.sink),0);craft.quaternion.copy(R.q);craft.scale.setScalar(1.16);poseRider();
+  const g=column(R.x,R.z,{}).y,hh=max(0,R.y-g);G.uShadow.value.set(0,g,0,R.air?1/(1+hh*.5):.95);
+  for(let i=0;i<PN;i++){const o=parts[i],l=max(0,o.l/o.m);pp[i*3]=o.p.x-R.x;pp[i*3+1]=o.p.y;pp[i*3+2]=o.p.z-R.z;pa[i*3]=o.s*(1.9-l);pa[i*3+1]=l>0?min(1,l*1.7)*.62:0;pa[i*3+2]=o.r}pg.attributes.position.needsUpdate=pg.attributes.aA.needsUpdate=true;
+  const lag=R.k-3;for(let j=0;j<WK;j++){const o=wk[j]||wk[wk.length-1],a=o?time-o.t:9,b=o&&o.k>lag&&j<wk.length&&o.on?clamp(1-a/4,0,1):0,wd=.45+1.1*sqrt(max(0,a));for(let i=0;i<5;i++){const n=(j*5+i)*3,e=i/2-1;if(b>0){const along=cos(o.h),dx=e*wd*sin(o.h);surf(o.k,clamp(o.iu+e*wd*along*.6,0,NU-1),o.z+dx,p0);wkP[n]=p0.x-R.x;wkP[n+1]=p0.y+.07;wkP[n+2]=p0.z-R.z}else if(j){for(let c=0;c<3;c++)wkP[n+c]=wkP[n+c-15]}else{wkP[n]=0;wkP[n+1]=R.y;wkP[n+2]=0}wkA[n]=b*.95;wkA[n+1]=e;wkA[n+2]=o?o.n:0}}
+  /* never bridge a gap in the ribbon */
+  for(let j=1;j<WK-1;j++){const a=wk[j],b=wk[j+1],c=wk[j-1];if(a&&((b&&(b.k!==a.k||!b.on))||(c&&(c.k!==a.k||!c.on))))for(let i=0;i<5;i++)wkA[(j*5+i)*3]=0}
+  wkG.attributes.position.needsUpdate=wkG.attributes.aA.needsUpdate=true;
+  renderer.render(scene,cam)};
+
+/* --- sizing, loop, controls --- */
+let ratio=min(devicePixelRatio||1,small?1.5:1.75);
+const size=()=>{W=hero.clientWidth;HH=hero.clientHeight;const a=W/HH;up=a<.9;cam.fov=up?66:a>2?50:57;cam.aspect=a;renderer.setPixelRatio(ratio);renderer.setSize(W,HH,false);G.uPx.value=HH*ratio/(2*Math.tan(cam.fov*PI/360));cam.updateProjectionMatrix();if(ready&&(!running))draw()};
+let ready=false,running=false,seen=true,last=0,acc=0,raf=0,slow=0,cnt=0;
+const DT=1/120,tick=n=>{for(let i=0;i<n;i++){step(DT);place(DT)}};
+const frame=now=>{raf=requestAnimationFrame(frame);const dt=min(.05,(now-last)/1000);last=now;acc+=dt;let n=0;while(acc>=DT&&n++<8){step(DT);place(DT);acc-=DT}if(n>=8)acc=0;draw();
+  slow+=dt;if(++cnt===50){if(slow/cnt>.024&&ratio>.6){ratio=max(.6,ratio*.78);size()}cnt=slow=0}};
+const sync=()=>{const go=ready&&seen&&!document.hidden&&(ctl.play||!calm&&!document.documentElement.classList.contains('still'));if(go&&!running){running=true;last=performance.now();cnt=slow=0;raf=requestAnimationFrame(frame)}else if(!go&&running){running=false;cancelAnimationFrame(raf)}};
+const play=on=>{ctl.play=on;ctl.drag=0;ctl.touch=false;for(const k in keys)delete keys[k];hero.classList.toggle('play',on);$('ui').inert=on;$('hint').classList.remove('done');document.documentElement.style.overflow=on?'hidden':'';if(on){scrollTo({top:0,behavior:'instant'});$('back').focus({preventScroll:true})}else $('ride').focus({preventScroll:true});R.spun=0;R.sp=0;if(!on)R.bq.copy(R.q);sync()};
+$('ride').onclick=()=>play(true);$('back').onclick=()=>play(false);
+addEventListener('keydown',e=>{if(!ctl.play)return;if(e.key==='Escape')return play(false);const k=e.key.length===1?e.key.toLowerCase():e.key;if(/^(Arrow.*|[adw])$/.test(k)){e.preventDefault();keys[k]=1;if(/Left|Right|^[ad]$/.test(k))$('hint').classList.add('done')}});
+addEventListener('keyup',e=>{delete keys[e.key.length===1?e.key.toLowerCase():e.key]});addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+let dragX=null;canvas.addEventListener('pointerdown',e=>{if(!ctl.play)return;dragX=e.clientX;ctl.touch=true;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(dragX===null)return;ctl.drag=clamp((e.clientX-dragX)/min(110,W*.22),-1,1);if(abs(ctl.drag)>.2)$('hint').classList.add('done')});
+for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,()=>{dragX=null;ctl.drag=0;ctl.touch=false});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(ctl.play)play(false);ready=false;sync();hero.classList.remove('on')});
+/* run on, unseen, to the opening moment: climbing the first breaking wave */
+size();for(let i=0;i<1400;i++){tick(1);if(!R.air&&R.k===1&&R.iu<82)break}
+ready=true;draw();hero.classList.add('on');
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;sync()}).observe(hero);new ResizeObserver(size).observe(hero);document.addEventListener('visibilitychange',sync);addEventListener('still',sync);sync();
+if(location.hash==='#test')window.__sea={tick,draw,R,C,stop(){ready=false;sync()},ctl,keys};
+</script>
+</body>
+</html>
